@@ -1,0 +1,33 @@
+{
+  "id": "./index.html",
+  "name": "F45 TV Simulator — 4-Week Program",
+  "short_name": "F45 TV",
+  "description": "4-Week (Mon-Fri) F45 commercial gym workout timer, equipment briefing, audio coach, and offline exercise GIFs.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "categories": ["fitness", "health", "sports"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

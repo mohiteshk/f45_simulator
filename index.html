@@ -7,6 +7,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="F45 TV" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <title>F45 TV Simulator — 4-Week Program</title>
   <style>
     :root {
@@ -1640,6 +1644,18 @@
           <button class="s-btn s-btn-accent" id="settingsOpenPlannerBtn">📅 4-Week Schedule</button>
           <button class="s-btn" id="settingsOpenBriefingBtn">🧰 Equipment Check</button>
         </div>
+      </div>
+
+      <!-- Install Web App & Offline Cache -->
+      <div class="settings-card" id="pwaCard">
+        <div class="settings-card-title">Install as App &amp; Offline Mode</div>
+        <div class="clip-status-pill">
+          <span id="pwaStatusText">Checking PWA status…</span>
+          <span id="pwaSwBadge">—</span>
+        </div>
+        <button class="s-btn s-btn-go" id="installAppBtn" style="display:none;padding:10px 12px;font-size:0.84rem;">📲 Install F45 TV App</button>
+        <button class="s-btn s-btn-accent" id="cacheAllGifsBtn">📥 Cache All 117 GIFs for Offline</button>
+        <div class="toggle-desc" id="pwaHelpText" style="line-height:1.35;"></div>
       </div>
 
       <!-- Audio, Coach & Screen Wake Lock -->
@@ -3958,7 +3974,119 @@
     });
 
     /* =========================================================================
-       14. INITIALIZE APP
+       14. PWA REGISTRATION, INSTALL PROMPT & OFFLINE GIF CACHE
+       ========================================================================= */
+    let deferredInstallPrompt = null;
+
+    function initPwaFeatures() {
+      const statusText = document.getElementById("pwaStatusText");
+      const swBadge = document.getElementById("pwaSwBadge");
+      const installBtn = document.getElementById("installAppBtn");
+      const cacheGifsBtn = document.getElementById("cacheAllGifsBtn");
+      const helpText = document.getElementById("pwaHelpText");
+
+      const isApk = location.hostname === "appassets.androidplatform.net";
+      if (isApk) {
+        statusText.textContent = "Running as Android App (100% Offline)";
+        swBadge.textContent = "APK Bundled";
+        cacheGifsBtn.style.display = "none";
+        helpText.textContent = "All 20 workouts and 117 exercise GIFs are bundled inside this Android app. Screen stay-awake is locked on natively.";
+        return;
+      }
+
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const isSecureWeb = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+      if (isStandalone) {
+        statusText.textContent = "Running as Installed App";
+        swBadge.textContent = "Standalone";
+      } else if (location.protocol === "file:") {
+        statusText.textContent = "Opened via local file://";
+        swBadge.textContent = "Offline Bundle";
+        cacheGifsBtn.style.display = "none";
+        helpText.textContent = "To install onto your phone or desktop as an app, serve this folder over HTTPS (or localhost).";
+        return;
+      } else if (!isSecureWeb) {
+        statusText.textContent = "HTTP LAN (PWA install needs HTTPS)";
+        swBadge.textContent = "Browser Tab";
+        cacheGifsBtn.style.display = "none";
+        helpText.textContent = "Browsers require HTTPS or localhost to install PWAs and register offline Service Workers.";
+        return;
+      } else {
+        statusText.textContent = "Ready to install as Web App";
+        swBadge.textContent = "HTTPS/Localhost";
+      }
+
+      if (isIos && !isStandalone) {
+        helpText.textContent = "iPhone/iPad: tap Safari Share (⎋) → 'Add to Home Screen' to install as a full-screen app.";
+      } else if (!isStandalone) {
+        helpText.textContent = "Use Chrome/Edge/Android menu → 'Install app' (or tap Install above when available).";
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        installBtn.style.display = "inline-flex";
+        statusText.textContent = "App ready to install";
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        installBtn.style.display = "none";
+        statusText.textContent = "Installed as Web App!";
+        swBadge.textContent = "Installed";
+        showToast("F45 TV installed!");
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          installBtn.style.display = "none";
+        }
+        deferredInstallPrompt = null;
+      });
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").then((reg) => {
+          swBadge.textContent = reg.active ? "SW Active" : "SW Ready";
+        }).catch(() => {
+          swBadge.textContent = "SW Unavailable";
+        });
+
+        navigator.serviceWorker.addEventListener("message", (event) => {
+          const msg = event.data;
+          if (!msg) return;
+          if (msg.type === "CACHE_GIFS_PROGRESS") {
+            cacheGifsBtn.textContent = `📥 Caching GIFs (${msg.done}/${msg.total})…`;
+          } else if (msg.type === "CACHE_GIFS_DONE") {
+            cacheGifsBtn.disabled = false;
+            cacheGifsBtn.textContent = `✓ All ${msg.total} GIFs Cached Offline`;
+            showToast(`Cached ${msg.total} exercise GIFs for offline use!`);
+          }
+        });
+      }
+
+      cacheGifsBtn.addEventListener("click", async () => {
+        if (!("serviceWorker" in navigator)) {
+          showToast("Service Worker not supported in this browser");
+          return;
+        }
+        const reg = await navigator.serviceWorker.ready;
+        if (reg && reg.active) {
+          cacheGifsBtn.disabled = true;
+          cacheGifsBtn.textContent = "📥 Caching GIFs…";
+          reg.active.postMessage({ type: "CACHE_ALL_GIFS" });
+        } else {
+          showToast("Reload once to activate Service Worker");
+        }
+      });
+    }
+
+    /* =========================================================================
+       15. INITIALIZE APP
        ========================================================================= */
     async function init() {
       const ok = await loadDatabase();
@@ -3976,6 +4104,7 @@
 
       updateOfflineGifPackStatus();
       updateWakeLockUI();
+      initPwaFeatures();
       loadAllCustomClips();
     }
 

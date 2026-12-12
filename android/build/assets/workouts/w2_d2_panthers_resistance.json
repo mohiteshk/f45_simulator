@@ -1,0 +1,319 @@
+{
+  "schema_version": "2.0",
+  "workout_id": "w2_d2_panthers_resistance",
+  "week": 2,
+  "day_number": 2,
+  "day_of_week": "Tuesday",
+  "name": "Week 2 Day 2: Panthers",
+  "f45_template": "Panthers",
+  "category": "Resistance",
+  "difficulty": "Intermediate",
+  "total_duration_sec": 2580,
+  "total_duration_min": 43,
+  "equipment_required": [
+    "Barbell",
+    "Dumbbells",
+    "Flat Bench",
+    "Cable Machine",
+    "Pull-Up Bar",
+    "Kettlebell",
+    "Mat"
+  ],
+  "gym_setup_tips": [
+    "Panthers uses a 1-Pod Racetrack layout: finish all 3 consecutive sets at a station before advancing.",
+    "To keep gym flow smooth, claim a barbell/bench zone first (Stations 1-6), then shift to the cable/pull-up zone (Stations 7-12)."
+  ],
+  "game_system": null,
+  "phases": [
+    {
+      "phase_id": "warmup",
+      "name": "Lower-Body & Posterior Chain Warm-Up",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "optional_swap": "5-min moderate stationary bike spin with 3x15s high-resistance pickups.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Glute Bridges",
+          "target": "Glutes / Hamstrings",
+          "cues": "Drive through your heels and squeeze glutes hard for one second at the top."
+        },
+        {
+          "order": 2,
+          "name": "Alternating Cossack Squats",
+          "target": "Adductors / Hips / Ankles",
+          "cues": "Shift weight side to side while keeping your chest proud and planted foot flat."
+        },
+        {
+          "order": 3,
+          "name": "Bodyweight Good Mornings",
+          "target": "Hamstrings / Lower Back",
+          "cues": "Push hips straight back with soft knees and a flat, braced spine."
+        },
+        {
+          "order": 4,
+          "name": "Reverse Lunge with Overhead Reach",
+          "target": "Hip Flexors / Quads",
+          "cues": "Step back gently, tap the rear knee lightly, and lengthen through the ribs."
+        },
+        {
+          "order": 5,
+          "name": "Tempo Bodyweight Squats",
+          "target": "Quads / Glutes",
+          "cues": "Lower for three controlled seconds and drive up explosively."
+        }
+      ]
+    },
+    {
+      "phase_id": "main_workout",
+      "name": "Panthers Main Circuit",
+      "movement_system": "RACETRACK",
+      "total_pods": 1,
+      "stations_per_pod": 12,
+      "sets_per_station": 3,
+      "laps_per_pod": 1,
+      "work_sec": 35,
+      "rest_sec": 20,
+      "hydration_break_between_pods_sec": 0,
+      "duration_sec": 1980,
+      "timing_schedule": null,
+      "rotation_rule": "Racetrack: Complete 3 consecutive sets (35s work / 20s rest) at Station 1 before advancing numerically 1 through 12 for 1 lap.",
+      "pods": [
+        {
+          "pod_number": 1,
+          "name": "Panthers 12-Station Strength Racetrack",
+          "equipment": [
+            "Barbell",
+            "Dumbbells",
+            "Flat Bench",
+            "Cable Machine",
+            "Pull-Up Bar",
+            "Kettlebell",
+            "Mat"
+          ],
+          "duration_sec": 1980,
+          "stations": [
+            {
+              "station_number": 1,
+              "name": "Barbell Front Squat",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Quads",
+                "Core",
+                "Upper Back"
+              ],
+              "equipment": "Barbell",
+              "cues": "Keep elbows high in the front rack and sit straight down between your hips.",
+              "beginner_modification": "Dumbbell goblet squat.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 2,
+              "name": "Barbell Conventional Deadlift",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Hamstrings",
+                "Glutes",
+                "Back"
+              ],
+              "equipment": "Barbell",
+              "cues": "Pull slack out of the bar, brace your lats tight, and push the floor away with your legs.",
+              "beginner_modification": "Dumbbell Romanian deadlift.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 3,
+              "name": "Dumbbell Walking Lunges",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Quads",
+                "Glutes"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Take controlled strides keeping your torso upright and driving through the front midfoot.",
+              "beginner_modification": "Bodyweight stationary split squats.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 4,
+              "name": "Barbell Bench Press",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Chest",
+                "Triceps",
+                "Shoulders"
+              ],
+              "equipment": "Flat Bench, Barbell",
+              "cues": "Retract shoulder blades into the bench, touch lower chest under control, and press strongly.",
+              "beginner_modification": "Dumbbell flat bench press.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 5,
+              "name": "Dumbbell Bent-Over Row",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Lats",
+                "Rhomboids",
+                "Biceps"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Hinge to 45 degrees with a flat back and pull dumbbells toward your hip pockets (TRX Row swap).",
+              "beginner_modification": "Chest-supported incline dumbbell row.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 6,
+              "name": "Barbell Hip Thrust",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Glutes",
+                "Hamstrings"
+              ],
+              "equipment": "Flat Bench, Barbell",
+              "cues": "Drive through heels, pause one second at full glute lockout, and avoid overarching your lower back.",
+              "beginner_modification": "Bodyweight or dumbbell hip thrust.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 7,
+              "name": "Pull-Ups (or Assisted Pull-Ups)",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Lats",
+                "Biceps",
+                "Core"
+              ],
+              "equipment": "Pull-Up Bar",
+              "cues": "Pull your chest toward the bar by driving elbows down and back from a full dead hang.",
+              "beginner_modification": "Lat pulldown at moderate weight.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 8,
+              "name": "Standing Dumbbell Arnold Press",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Shoulders",
+                "Triceps"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Rotate palms from facing you at chest level to facing forward as you press overhead.",
+              "beginner_modification": "Seated standard dumbbell shoulder press.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 9,
+              "name": "Cable Woodchop (Low-to-High)",
+              "type": "Core",
+              "muscle_groups": [
+                "Obliques",
+                "Core",
+                "Shoulders"
+              ],
+              "equipment": "Cable Machine",
+              "cues": "Pivot your trailing foot and drive the handle diagonally upward with straight arms; switch sides each set.",
+              "beginner_modification": "Lighter cable weight with slow tempo.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 10,
+              "name": "Kettlebell Goblet Curtsy Lunge",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Glutes",
+                "Quads",
+                "Adductors"
+              ],
+              "equipment": "Kettlebell",
+              "cues": "Step one foot diagonally behind the other while keeping front knee tracking over toes.",
+              "beginner_modification": "Bodyweight reverse lunge.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 11,
+              "name": "Dumbbell Hammer Curls",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Biceps",
+                "Brachialis",
+                "Forearms"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Keep palms facing each other and curl smoothly without rocking your hips.",
+              "beginner_modification": "Alternating light dumbbell hammer curls.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 12,
+              "name": "Hanging Knee Raises",
+              "type": "Core",
+              "muscle_groups": [
+                "Lower Abs",
+                "Hip Flexors"
+              ],
+              "equipment": "Pull-Up Bar",
+              "cues": "Control the swing and curl your pelvis upward as knees lift past hip height.",
+              "beginner_modification": "Lying reverse crunches on a mat.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase_id": "cooldown",
+      "name": "Static Strength Cooldown",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Figure-4 Glute Stretch",
+          "target": "Glutes / Piriformis",
+          "cues": "Lie supine, cross ankle over opposite knee, and pull gently; switch halfway."
+        },
+        {
+          "order": 2,
+          "name": "Doorway or Rack Chest Stretch",
+          "target": "Pecs / Front Delts",
+          "cues": "Place forearm against a rack upright and rotate torso gently away; switch halfway."
+        },
+        {
+          "order": 3,
+          "name": "Overhead Tricep & Lat Stretch",
+          "target": "Triceps / Lats",
+          "cues": "Reach one hand down your upper back and lean gently to the opposite side; switch halfway."
+        },
+        {
+          "order": 4,
+          "name": "Supine Spinal Twist",
+          "target": "Lower Back / Obliques",
+          "cues": "Drop both knees to one side while keeping both shoulder blades relaxed on the mat; switch halfway."
+        },
+        {
+          "order": 5,
+          "name": "Supine Diaphragmatic Breathing",
+          "target": "Nervous System",
+          "cues": "Place hands on your ribs and slow your breathing down to lower heart rate."
+        }
+      ]
+    }
+  ]
+}

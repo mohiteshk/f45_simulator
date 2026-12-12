@@ -1,0 +1,328 @@
+{
+  "schema_version": "2.0",
+  "workout_id": "w2_d4_wingman_resistance",
+  "week": 2,
+  "day_number": 4,
+  "day_of_week": "Thursday",
+  "name": "Week 2 Day 4: Wingman",
+  "f45_template": "Wingman",
+  "category": "Resistance",
+  "difficulty": "Intermediate",
+  "total_duration_sec": 2700,
+  "total_duration_min": 45,
+  "equipment_required": [
+    "Flat Bench",
+    "Dumbbells",
+    "Cable Machine",
+    "EZ-Bar",
+    "Barbell",
+    "Mat"
+  ],
+  "gym_setup_tips": [
+    "Wingman pairs opposing or complementary muscles into supersets (A1/A2, B1/B2) inside each pod.",
+    "Pod 1: Flat bench + dumbbells. Pod 2: Cable station + EZ-bar. Pod 3: Barbell + mat."
+  ],
+  "game_system": null,
+  "phases": [
+    {
+      "phase_id": "warmup",
+      "name": "Upper-Body & Mobility Warm-Up",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "optional_swap": "5-min easy rowing focusing on long strokes and scapular retraction.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Arm Circles & Chest Openers",
+          "target": "Shoulders / Chest",
+          "cues": "Start with small controlled circles and expand while squeezing shoulder blades back."
+        },
+        {
+          "order": 2,
+          "name": "Scapular Push-Ups",
+          "target": "Serratus / Upper Back",
+          "cues": "Keep elbows locked in a high plank while protracting and retracting your shoulder blades."
+        },
+        {
+          "order": 3,
+          "name": "Band or Towel Pull-Aparts (or Prone Y-T-Ws)",
+          "target": "Rear Delts / Mid-Back",
+          "cues": "Keep ribs down and draw shoulder blades together without shrugging."
+        },
+        {
+          "order": 4,
+          "name": "Cat-Cow to Thread the Needle",
+          "target": "Thoracic Spine",
+          "cues": "Move smoothly with your breath and reach far underneath to open the upper back."
+        },
+        {
+          "order": 5,
+          "name": "Slow-Tempo Incline Push-Ups",
+          "target": "Chest / Triceps / Core",
+          "cues": "Brace your core tight and lower chest toward the bench with elbows at 45 degrees."
+        }
+      ]
+    },
+    {
+      "phase_id": "main_workout",
+      "name": "Wingman Main Circuit",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 4,
+      "sets_per_station": 1,
+      "laps_per_pod": 3,
+      "work_sec": 35,
+      "rest_sec": 20,
+      "hydration_break_between_pods_sec": 60,
+      "duration_sec": 2100,
+      "timing_schedule": null,
+      "rotation_rule": "Superset Pod Flow: Complete 1 set (35s work / 20s rest) at Stations 1-2-3-4 in order for 3 laps per pod (pairing 1+2 and 3+4 as antagonist supersets). 60s hydration break between pods.",
+      "pods": [
+        {
+          "pod_number": 1,
+          "name": "Chest & Back Supersets",
+          "equipment": [
+            "Flat Bench",
+            "Dumbbells"
+          ],
+          "duration_sec": 660,
+          "stations": [
+            {
+              "station_number": 1,
+              "name": "Dumbbell Flat Bench Press",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Chest",
+                "Triceps"
+              ],
+              "equipment": "Flat Bench, Dumbbells",
+              "cues": "Control a 2-second lowering phase and press powerfully to full lockout.",
+              "beginner_modification": "Lighter dumbbells or push-ups.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 2,
+              "name": "Chest-Supported Incline Dumbbell Row",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Mid-Back",
+                "Lats",
+                "Rear Delts"
+              ],
+              "equipment": "Flat Bench, Dumbbells",
+              "cues": "Set bench to 30 degrees, rest chest firmly, and pull dumbbells back toward your hips.",
+              "beginner_modification": "Seated cable row with light load.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 3,
+              "name": "Dumbbell Chest Fly",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Chest",
+                "Front Delts"
+              ],
+              "equipment": "Flat Bench, Dumbbells",
+              "cues": "Maintain a slight bend in elbows and open wide until you feel a deep pectoral stretch.",
+              "beginner_modification": "Reduce range of motion slightly on the floor (floor fly).",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 4,
+              "name": "Dumbbell Pullover",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Lats",
+                "Chest",
+                "Core"
+              ],
+              "equipment": "Flat Bench, Dumbbells",
+              "cues": "Keep ribs knitted down as you reach one heavy dumbbell back overhead and pull over your chest.",
+              "beginner_modification": "Use a lighter dumbbell and keep elbows slightly more bent.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        },
+        {
+          "pod_number": 2,
+          "name": "Arms & Shoulders Supersets",
+          "equipment": [
+            "Cable Machine",
+            "EZ-Bar",
+            "Dumbbells"
+          ],
+          "duration_sec": 660,
+          "stations": [
+            {
+              "station_number": 5,
+              "name": "EZ-Bar Preacher or Standing Curl",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Biceps"
+              ],
+              "equipment": "EZ-Bar",
+              "cues": "Keep elbows stationary and squeeze biceps hard at the top of every rep.",
+              "beginner_modification": "Alternating dumbbell curls.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 6,
+              "name": "Overhead Cable Rope Tricep Extension",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Triceps"
+              ],
+              "equipment": "Cable Machine",
+              "cues": "Lean forward slightly, lock elbows high beside your ears, and extend straight forward.",
+              "beginner_modification": "Cable tricep pushdowns.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 7,
+              "name": "Dumbbell Upright Row",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Side Delts",
+                "Traps"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Lead with your elbows up to chest height, keeping dumbbells close to your torso.",
+              "beginner_modification": "Dumbbell lateral raises.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 8,
+              "name": "Cable Face Pulls",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Rear Delts",
+                "Upper Back"
+              ],
+              "equipment": "Cable Machine",
+              "cues": "Draw the rope toward your eyebrows and finish in a double-bicep pose.",
+              "beginner_modification": "Reduce stack weight.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        },
+        {
+          "pod_number": 3,
+          "name": "Posterior Chain & Core Supersets",
+          "equipment": [
+            "Barbell",
+            "Dumbbells",
+            "Mat"
+          ],
+          "duration_sec": 660,
+          "stations": [
+            {
+              "station_number": 9,
+              "name": "Barbell Romanian Deadlift",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Hamstrings",
+                "Glutes"
+              ],
+              "equipment": "Barbell",
+              "cues": "Hinge hips back with a neutral spine and drive hips forward forcefully at the top.",
+              "beginner_modification": "Dumbbell Romanian deadlift.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 10,
+              "name": "Dumbbell Goblet Cyclist Squat",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Quads",
+                "Glutes"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Elevate heels slightly on small weight plates and stay upright to target the quads.",
+              "beginner_modification": "Flat-foot bodyweight squat.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 11,
+              "name": "Weighted Crunch (Dumbbell)",
+              "type": "Core",
+              "muscle_groups": [
+                "Rectus Abdominis"
+              ],
+              "equipment": "Dumbbells, Mat",
+              "cues": "Hold a dumbbell straight toward the ceiling and curl shoulder blades cleanly off the mat.",
+              "beginner_modification": "Bodyweight crunches.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 12,
+              "name": "Dead Bug",
+              "type": "Core",
+              "muscle_groups": [
+                "Deep Core",
+                "Obliques"
+              ],
+              "equipment": "Mat",
+              "cues": "Press lower back firmly into the floor as opposite arm and leg extend slowly.",
+              "beginner_modification": "Tap heel to the floor with a bent knee.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase_id": "cooldown",
+      "name": "Static Strength Cooldown",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Figure-4 Glute Stretch",
+          "target": "Glutes / Piriformis",
+          "cues": "Lie supine, cross ankle over opposite knee, and pull gently; switch halfway."
+        },
+        {
+          "order": 2,
+          "name": "Doorway or Rack Chest Stretch",
+          "target": "Pecs / Front Delts",
+          "cues": "Place forearm against a rack upright and rotate torso gently away; switch halfway."
+        },
+        {
+          "order": 3,
+          "name": "Overhead Tricep & Lat Stretch",
+          "target": "Triceps / Lats",
+          "cues": "Reach one hand down your upper back and lean gently to the opposite side; switch halfway."
+        },
+        {
+          "order": 4,
+          "name": "Supine Spinal Twist",
+          "target": "Lower Back / Obliques",
+          "cues": "Drop both knees to one side while keeping both shoulder blades relaxed on the mat; switch halfway."
+        },
+        {
+          "order": 5,
+          "name": "Supine Diaphragmatic Breathing",
+          "target": "Nervous System",
+          "cues": "Place hands on your ribs and slow your breathing down to lower heart rate."
+        }
+      ]
+    }
+  ]
+}

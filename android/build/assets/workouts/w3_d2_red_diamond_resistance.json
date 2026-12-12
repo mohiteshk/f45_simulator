@@ -1,0 +1,315 @@
+{
+  "schema_version": "2.0",
+  "workout_id": "w3_d2_red_diamond_resistance",
+  "week": 3,
+  "day_number": 2,
+  "day_of_week": "Tuesday",
+  "name": "Week 3 Day 2: Red Diamond",
+  "f45_template": "Red Diamond",
+  "category": "Resistance",
+  "difficulty": "Advanced",
+  "total_duration_sec": 2880,
+  "total_duration_min": 48,
+  "equipment_required": [
+    "Barbell",
+    "Dumbbells",
+    "Flat Bench",
+    "Incline Bench",
+    "Cable Machine",
+    "Pull-Up Bar"
+  ],
+  "gym_setup_tips": [
+    "Red Diamond is F45's progressive overload pyramid: as work drops from 45s to 30s and rest rises from 15s to 30s, INCREASE your weight each set!",
+    "Keep 2-3 dumbbell pairs or extra barbell plates within arm's reach for quick load jumps."
+  ],
+  "game_system": null,
+  "phases": [
+    {
+      "phase_id": "warmup",
+      "name": "Lower-Body & Posterior Chain Warm-Up",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "optional_swap": "5-min moderate stationary bike spin with 3x15s high-resistance pickups.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Glute Bridges",
+          "target": "Glutes / Hamstrings",
+          "cues": "Drive through your heels and squeeze glutes hard for one second at the top."
+        },
+        {
+          "order": 2,
+          "name": "Alternating Cossack Squats",
+          "target": "Adductors / Hips / Ankles",
+          "cues": "Shift weight side to side while keeping your chest proud and planted foot flat."
+        },
+        {
+          "order": 3,
+          "name": "Bodyweight Good Mornings",
+          "target": "Hamstrings / Lower Back",
+          "cues": "Push hips straight back with soft knees and a flat, braced spine."
+        },
+        {
+          "order": 4,
+          "name": "Reverse Lunge with Overhead Reach",
+          "target": "Hip Flexors / Quads",
+          "cues": "Step back gently, tap the rear knee lightly, and lengthen through the ribs."
+        },
+        {
+          "order": 5,
+          "name": "Tempo Bodyweight Squats",
+          "target": "Quads / Glutes",
+          "cues": "Lower for three controlled seconds and drive up explosively."
+        }
+      ]
+    },
+    {
+      "phase_id": "main_workout",
+      "name": "Red Diamond Main Circuit",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 3,
+      "sets_per_station": 4,
+      "laps_per_pod": 1,
+      "work_sec": 45,
+      "rest_sec": 15,
+      "hydration_break_between_pods_sec": 60,
+      "duration_sec": 2280,
+      "timing_schedule": [
+        {
+          "set": 1,
+          "work_sec": 45,
+          "rest_sec": 15
+        },
+        {
+          "set": 2,
+          "work_sec": 40,
+          "rest_sec": 20
+        },
+        {
+          "set": 3,
+          "work_sec": 35,
+          "rest_sec": 25
+        },
+        {
+          "set": 4,
+          "work_sec": 30,
+          "rest_sec": 30
+        }
+      ],
+      "rotation_rule": "Progressive Overload Pyramid: Complete 4 consecutive sets at each station (45s/15s, 40s/20s, 35s/25s, 30s/30s), increasing load as work time decreases. 1 lap per pod, 60s hydration break between pods.",
+      "pods": [
+        {
+          "pod_number": 1,
+          "name": "Heavy Lower-Body Pyramid",
+          "equipment": [
+            "Barbell",
+            "Dumbbells",
+            "Flat Bench"
+          ],
+          "duration_sec": 720,
+          "stations": [
+            {
+              "station_number": 1,
+              "name": "Barbell Back Squat",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Quads",
+                "Glutes",
+                "Core"
+              ],
+              "equipment": "Barbell",
+              "cues": "Build weight across the 4 sets while keeping depth consistent and knees tracking over toes.",
+              "beginner_modification": "Dumbbell goblet squat.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 2,
+              "name": "Barbell Trap-Bar or Conventional Deadlift",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Hamstrings",
+                "Glutes",
+                "Back"
+              ],
+              "equipment": "Barbell",
+              "cues": "Reset your brace between every heavy rep and drive through the whole foot.",
+              "beginner_modification": "Dumbbell Romanian deadlift.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 3,
+              "name": "Dumbbell Bulgarian Split Squat",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Quads",
+                "Glutes"
+              ],
+              "equipment": "Flat Bench, Dumbbells",
+              "cues": "Keep a slight forward torso lean to load the glutes; alternate legs every set (Sets 1&3 Left, 2&4 Right).",
+              "beginner_modification": "Floor split squat.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        },
+        {
+          "pod_number": 2,
+          "name": "Heavy Upper Push-Pull Pyramid",
+          "equipment": [
+            "Incline Bench",
+            "Dumbbells",
+            "Barbell",
+            "Pull-Up Bar"
+          ],
+          "duration_sec": 720,
+          "stations": [
+            {
+              "station_number": 4,
+              "name": "Incline Barbell or Dumbbell Press",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Upper Chest",
+                "Shoulders",
+                "Triceps"
+              ],
+              "equipment": "Incline Bench, Dumbbells",
+              "cues": "Lower with a 2-second tempo and drive powerfully as weight climbs each set.",
+              "beginner_modification": "Moderate dumbbell incline press.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 5,
+              "name": "Barbell Bent-Over Row",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Lats",
+                "Mid-Back",
+                "Biceps"
+              ],
+              "equipment": "Barbell",
+              "cues": "Keep torso locked at 45 degrees and pull the bar into your belly button.",
+              "beginner_modification": "Chest-supported dumbbell row.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 6,
+              "name": "Weighted or Bodyweight Pull-Ups",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Lats",
+                "Biceps",
+                "Core"
+              ],
+              "equipment": "Pull-Up Bar",
+              "cues": "Control the descent for two full seconds on every rep.",
+              "beginner_modification": "Heavy lat pulldown.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        },
+        {
+          "pod_number": 3,
+          "name": "Shoulders, Glutes & Core Pyramid",
+          "equipment": [
+            "Dumbbells",
+            "Cable Machine",
+            "Flat Bench"
+          ],
+          "duration_sec": 720,
+          "stations": [
+            {
+              "station_number": 7,
+              "name": "Standing Barbell or Dumbbell Overhead Press",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Shoulders",
+                "Triceps",
+                "Core"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Squeeze glutes hard to prevent lumbar arch as you press strictly overhead.",
+              "beginner_modification": "Seated dumbbell overhead press.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 8,
+              "name": "Barbell Hip Thrust",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Glutes",
+                "Hamstrings"
+              ],
+              "equipment": "Flat Bench, Barbell",
+              "cues": "Hold a 1-second isometric squeeze at the top of every rep.",
+              "beginner_modification": "Dumbbell hip thrust.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 9,
+              "name": "Cable Kneeling Rope Crunch",
+              "type": "Core",
+              "muscle_groups": [
+                "Rectus Abdominis"
+              ],
+              "equipment": "Cable Machine",
+              "cues": "Round your spine deliberately by pulling ribs toward your pelvis without hinging at the hips.",
+              "beginner_modification": "Mat weighted crunches.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase_id": "cooldown",
+      "name": "Static Strength Cooldown",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Figure-4 Glute Stretch",
+          "target": "Glutes / Piriformis",
+          "cues": "Lie supine, cross ankle over opposite knee, and pull gently; switch halfway."
+        },
+        {
+          "order": 2,
+          "name": "Doorway or Rack Chest Stretch",
+          "target": "Pecs / Front Delts",
+          "cues": "Place forearm against a rack upright and rotate torso gently away; switch halfway."
+        },
+        {
+          "order": 3,
+          "name": "Overhead Tricep & Lat Stretch",
+          "target": "Triceps / Lats",
+          "cues": "Reach one hand down your upper back and lean gently to the opposite side; switch halfway."
+        },
+        {
+          "order": 4,
+          "name": "Supine Spinal Twist",
+          "target": "Lower Back / Obliques",
+          "cues": "Drop both knees to one side while keeping both shoulder blades relaxed on the mat; switch halfway."
+        },
+        {
+          "order": 5,
+          "name": "Supine Diaphragmatic Breathing",
+          "target": "Nervous System",
+          "cues": "Place hands on your ribs and slow your breathing down to lower heart rate."
+        }
+      ]
+    }
+  ]
+}

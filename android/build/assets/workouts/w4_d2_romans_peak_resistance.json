@@ -1,0 +1,294 @@
+{
+  "schema_version": "2.0",
+  "workout_id": "w4_d2_romans_peak_resistance",
+  "week": 4,
+  "day_number": 2,
+  "day_of_week": "Tuesday",
+  "name": "Week 4 Day 2: Romans (Peak Week)",
+  "f45_template": "Romans",
+  "category": "Resistance",
+  "difficulty": "Advanced",
+  "total_duration_sec": 2880,
+  "total_duration_min": 48,
+  "equipment_required": [
+    "Barbell",
+    "Dumbbells",
+    "Flat Bench",
+    "Incline Bench",
+    "Cable Machine",
+    "Pull-Up Bar"
+  ],
+  "gym_setup_tips": [
+    "Peak Week Romans raises work to 40s with 20s rest\u2014aim to beat your Week 1 loads with clean form.",
+    "Pod 1: Barbell lower-body rack. Pod 2: Bench + dumbbells. Pod 3: Pull-up bar + cable column."
+  ],
+  "game_system": null,
+  "phases": [
+    {
+      "phase_id": "warmup",
+      "name": "Lower-Body & Posterior Chain Warm-Up",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "optional_swap": "5-min moderate stationary bike spin with 3x15s high-resistance pickups.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Glute Bridges",
+          "target": "Glutes / Hamstrings",
+          "cues": "Drive through your heels and squeeze glutes hard for one second at the top."
+        },
+        {
+          "order": 2,
+          "name": "Alternating Cossack Squats",
+          "target": "Adductors / Hips / Ankles",
+          "cues": "Shift weight side to side while keeping your chest proud and planted foot flat."
+        },
+        {
+          "order": 3,
+          "name": "Bodyweight Good Mornings",
+          "target": "Hamstrings / Lower Back",
+          "cues": "Push hips straight back with soft knees and a flat, braced spine."
+        },
+        {
+          "order": 4,
+          "name": "Reverse Lunge with Overhead Reach",
+          "target": "Hip Flexors / Quads",
+          "cues": "Step back gently, tap the rear knee lightly, and lengthen through the ribs."
+        },
+        {
+          "order": 5,
+          "name": "Tempo Bodyweight Squats",
+          "target": "Quads / Glutes",
+          "cues": "Lower for three controlled seconds and drive up explosively."
+        }
+      ]
+    },
+    {
+      "phase_id": "main_workout",
+      "name": "Romans Main Circuit",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 3,
+      "sets_per_station": 2,
+      "laps_per_pod": 2,
+      "work_sec": 40,
+      "rest_sec": 20,
+      "hydration_break_between_pods_sec": 60,
+      "duration_sec": 2280,
+      "timing_schedule": null,
+      "rotation_rule": "Complete 2 consecutive 40s/20s sets at each station before moving on. Complete 2 laps per pod with a 60s hydration break between pods.",
+      "pods": [
+        {
+          "pod_number": 1,
+          "name": "Peak Lower-Body Strength",
+          "equipment": [
+            "Barbell",
+            "Dumbbells"
+          ],
+          "duration_sec": 720,
+          "stations": [
+            {
+              "station_number": 1,
+              "name": "Barbell Back Squat",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Quads",
+                "Glutes",
+                "Core"
+              ],
+              "equipment": "Barbell",
+              "cues": "Brace hard before every descent and drive smoothly out of the hole.",
+              "beginner_modification": "Heavy dumbbell goblet squat.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 2,
+              "name": "Barbell Conventional Deadlift",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Hamstrings",
+                "Glutes",
+                "Back"
+              ],
+              "equipment": "Barbell",
+              "cues": "Keep the bar tight against your shins and finish tall without leaning back.",
+              "beginner_modification": "Dumbbell Romanian deadlift.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 3,
+              "name": "Dumbbell Front-Rack Reverse Lunges",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Quads",
+                "Glutes",
+                "Core"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Hold dumbbells at shoulders to challenge core stability on every alternating step.",
+              "beginner_modification": "Hold dumbbells at your sides or use bodyweight.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        },
+        {
+          "pod_number": 2,
+          "name": "Peak Upper & Glute Power",
+          "equipment": [
+            "Incline Bench",
+            "Flat Bench",
+            "Dumbbells"
+          ],
+          "duration_sec": 720,
+          "stations": [
+            {
+              "station_number": 4,
+              "name": "Incline Dumbbell Bench Press",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Upper Chest",
+                "Shoulders",
+                "Triceps"
+              ],
+              "equipment": "Incline Bench, Dumbbells",
+              "cues": "Control the descent for two seconds and press powerfully to lockout.",
+              "beginner_modification": "Flat dumbbell press with lighter weight.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 5,
+              "name": "Dumbbell Bent-Over Row (Heavy)",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Lats",
+                "Mid-Back",
+                "Biceps"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Keep spine neutral and pause briefly with elbows pulled past your torso.",
+              "beginner_modification": "Chest-supported incline dumbbell row.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 6,
+              "name": "Barbell Hip Thrust",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Glutes",
+                "Hamstrings"
+              ],
+              "equipment": "Flat Bench, Barbell",
+              "cues": "Drive hips fully open and squeeze glutes hard for one second at the top.",
+              "beginner_modification": "Dumbbell hip thrust.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        },
+        {
+          "pod_number": 3,
+          "name": "Pull-Ups, Shoulders & Core",
+          "equipment": [
+            "Pull-Up Bar",
+            "Cable Machine",
+            "Dumbbells"
+          ],
+          "duration_sec": 720,
+          "stations": [
+            {
+              "station_number": 7,
+              "name": "Pull-Ups",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Lats",
+                "Biceps",
+                "Core"
+              ],
+              "equipment": "Pull-Up Bar",
+              "cues": "Start from a full hang and pull chin cleanly over the bar without kipping.",
+              "beginner_modification": "Lat pulldown.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 8,
+              "name": "Standing Dumbbell Push Press",
+              "type": "Hybrid",
+              "muscle_groups": [
+                "Shoulders",
+                "Triceps",
+                "Legs"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Use a crisp quarter-dip in the knees to drive heavier dumbbells strictly overhead.",
+              "beginner_modification": "Seated strict dumbbell shoulder press.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 9,
+              "name": "Hanging Leg Raises (or Cable Crunch)",
+              "type": "Core",
+              "muscle_groups": [
+                "Core",
+                "Hip Flexors"
+              ],
+              "equipment": "Pull-Up Bar",
+              "cues": "Lift straight legs smoothly toward the bar with zero momentum swing.",
+              "beginner_modification": "Hanging knee raises or mat reverse crunches.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase_id": "cooldown",
+      "name": "Static Strength Cooldown",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Figure-4 Glute Stretch",
+          "target": "Glutes / Piriformis",
+          "cues": "Lie supine, cross ankle over opposite knee, and pull gently; switch halfway."
+        },
+        {
+          "order": 2,
+          "name": "Doorway or Rack Chest Stretch",
+          "target": "Pecs / Front Delts",
+          "cues": "Place forearm against a rack upright and rotate torso gently away; switch halfway."
+        },
+        {
+          "order": 3,
+          "name": "Overhead Tricep & Lat Stretch",
+          "target": "Triceps / Lats",
+          "cues": "Reach one hand down your upper back and lean gently to the opposite side; switch halfway."
+        },
+        {
+          "order": 4,
+          "name": "Supine Spinal Twist",
+          "target": "Lower Back / Obliques",
+          "cues": "Drop both knees to one side while keeping both shoulder blades relaxed on the mat; switch halfway."
+        },
+        {
+          "order": 5,
+          "name": "Supine Diaphragmatic Breathing",
+          "target": "Nervous System",
+          "cues": "Place hands on your ribs and slow your breathing down to lower heart rate."
+        }
+      ]
+    }
+  ]
+}

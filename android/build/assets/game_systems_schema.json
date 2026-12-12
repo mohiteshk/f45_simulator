@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.0",
+  "description": "Extensible game_system & station.scoring contracts for F45 competitive formats in F45 TV Simulator.",
+  "systems": {
+    "PEAK500": {
+      "system_id": "PEAK500",
+      "name": "F45 PEAK500",
+      "scoring_mode": "CUMULATIVE_TEAM_OR_SOLO_TARGET",
+      "target_score": 500,
+      "leaderboard_metric": "time_to_500_or_total_reps",
+      "team_mode": true,
+      "station_scoring_example": {
+        "metric": "reps_or_meters",
+        "target_contribution": 100,
+        "conversion_rule": "10m row = 1 point; 1 rep = 1 point"
+      }
+    },
+    "PLAYOFFS": {
+      "system_id": "PLAYOFFS",
+      "name": "F45 Playoffs",
+      "scoring_mode": "REP_AND_METER_BENCHMARK",
+      "max_points_per_station": 100,
+      "total_max_points": 1000,
+      "leaderboard_metric": "total_points",
+      "team_mode": false,
+      "station_scoring_example": {
+        "metric": "reps",
+        "target_for_100_pts": 40,
+        "points_per_unit": 2.5,
+        "max_points": 100,
+        "official_playoffs_station": 5
+      }
+    },
+    "GAMES_DAY": {
+      "system_id": "GAMES_DAY",
+      "name": "F45 Games Day (YGIG / Relay / AMRAP)",
+      "scoring_mode": "HEAD_TO_HEAD_POD_POINTS",
+      "team_mode": true,
+      "bonus_rounds": true,
+      "leaderboard_metric": "pod_win_points",
+      "station_scoring_example": {
+        "metric": "amrap_rounds",
+        "bonus_multiplier": 2.0,
+        "relay_mode": "YGIG_50m_or_10_reps"
+      }
+    }
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "schema_version": "2.0",
+  "workout_id": "w2_d5_quarterbacks_hybrid",
+  "week": 2,
+  "day_number": 5,
+  "day_of_week": "Friday",
+  "name": "Week 2 Day 5: Quarterbacks",
+  "f45_template": "Quarterbacks",
+  "category": "Hybrid",
+  "difficulty": "Intermediate",
+  "total_duration_sec": 2700,
+  "total_duration_min": 45,
+  "equipment_required": [
+    "Rowing Machine",
+    "Treadmill",
+    "Dumbbells",
+    "Barbell",
+    "Flat Bench",
+    "Cable Machine",
+    "Mat"
+  ],
+  "gym_setup_tips": [
+    "Pod 1 (Offense \u2014 Cardio & Speed): Pair the Rowing Machine and Treadmill with quick bodyweight/cable stations.",
+    "Pod 2 (Defense \u2014 Pure Strength): Barbell, flat bench, and heavy dumbbells."
+  ],
+  "game_system": null,
+  "phases": [
+    {
+      "phase_id": "warmup",
+      "name": "Full-Body Athletic Warm-Up",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "optional_swap": "5-min easy row or treadmill jog building to 70% effort in the final minute.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Lateral Shuffle & Reach",
+          "target": "Adductors / Heart Rate",
+          "cues": "Stay low in an athletic stance and move laterally without crossing your feet."
+        },
+        {
+          "order": 2,
+          "name": "Inchworm to Push-Up",
+          "target": "Hamstrings / Chest / Core",
+          "cues": "Walk out to a solid plank, perform one clean push-up, and hinge back up."
+        },
+        {
+          "order": 3,
+          "name": "Alternating Lunge with Twist",
+          "target": "Hips / Thoracic Spine",
+          "cues": "Rotate your torso toward the front knee while keeping hips square."
+        },
+        {
+          "order": 4,
+          "name": "Air Squats with Calf Raise",
+          "target": "Quads / Glutes / Calves",
+          "cues": "Drop to parallel and finish tall on the balls of your feet."
+        },
+        {
+          "order": 5,
+          "name": "Mountain Climbers (Controlled)",
+          "target": "Core / Hip Flexors",
+          "cues": "Keep shoulders stacked over wrists and drive knees smoothly toward your chest."
+        }
+      ]
+    },
+    {
+      "phase_id": "main_workout",
+      "name": "Quarterbacks Main Circuit",
+      "movement_system": "POD_BASED",
+      "total_pods": 2,
+      "stations_per_pod": 6,
+      "sets_per_station": 1,
+      "laps_per_pod": 2,
+      "work_sec": 60,
+      "rest_sec": 25,
+      "hydration_break_between_pods_sec": 60,
+      "duration_sec": 2100,
+      "timing_schedule": null,
+      "rotation_rule": "Two-Half Game Plan: Complete 1 set (60s work / 25s rest) per station across 2 laps of Pod 1 (Offense Cardio), take a 60s halftime hydration break, then complete 2 laps of Pod 2 (Defense Strength).",
+      "pods": [
+        {
+          "pod_number": 1,
+          "name": "Offense \u2014 High-Output Cardio",
+          "equipment": [
+            "Rowing Machine",
+            "Treadmill",
+            "Cable Machine",
+            "Mat"
+          ],
+          "duration_sec": 1020,
+          "stations": [
+            {
+              "station_number": 1,
+              "name": "Rowing Machine 60s Power Piece",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Full Body"
+              ],
+              "equipment": "Rowing Machine",
+              "cues": "Settle into a strong 26-28 SPM rhythm and empty the tank in the final 15 seconds.",
+              "beginner_modification": "Row smoothly at 22-24 SPM.",
+              "treadmill_swap": "Stationary bike tempo sprint.",
+              "scoring": null
+            },
+            {
+              "station_number": 2,
+              "name": "Deadmill / Incline Treadmill Drive",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Legs",
+                "Glutes",
+                "Cardio"
+              ],
+              "equipment": "Treadmill",
+              "cues": "Drive through the balls of your feet at 12-15% incline or belt-off Deadmill sprint (Sled Push swap).",
+              "beginner_modification": "8% incline brisk walk.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 3,
+              "name": "Cable Tricep-Rope Alternating Slams",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Shoulders",
+                "Core"
+              ],
+              "equipment": "Cable Machine",
+              "cues": "Keep knees bent and whip the cable rope alternating fast for the full minute (Battle Rope swap).",
+              "beginner_modification": "Lighter stack weight with brief 5-second shakes as needed.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 4,
+              "name": "Broad Jump to Backpedal",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Quads",
+                "Glutes",
+                "Calves"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Explode forward into a soft landing and backpedal swiftly to your start line (Box Jump swap).",
+              "beginner_modification": "Alternating bodyweight reverse lunges.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 5,
+              "name": "Burpee to High-Knee Sprint (4x)",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Full Body"
+              ],
+              "equipment": "Mat",
+              "cues": "Perform one clean burpee followed immediately by four fast high knees.",
+              "beginner_modification": "Step-back burpee to four high-knee marches.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 6,
+              "name": "Hollow Body Hold to Flutter Kicks",
+              "type": "Core",
+              "muscle_groups": [
+                "Core",
+                "Hip Flexors"
+              ],
+              "equipment": "Mat",
+              "cues": "Keep lower back glued to the mat and alternate 10 seconds of hold with 10 seconds of kicks.",
+              "beginner_modification": "Tuck knees in to keep lower back anchored.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        },
+        {
+          "pod_number": 2,
+          "name": "Defense \u2014 Heavy Compound Strength",
+          "equipment": [
+            "Barbell",
+            "Flat Bench",
+            "Dumbbells",
+            "Cable Machine"
+          ],
+          "duration_sec": 1020,
+          "stations": [
+            {
+              "station_number": 7,
+              "name": "Barbell Back Squat",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Quads",
+                "Glutes",
+                "Core"
+              ],
+              "equipment": "Barbell",
+              "cues": "Maintain steady, controlled reps for the full 60 seconds with a braced core.",
+              "beginner_modification": "Dumbbell goblet squat.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 8,
+              "name": "Dumbbell Floor or Bench Press",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Chest",
+                "Triceps"
+              ],
+              "equipment": "Flat Bench, Dumbbells",
+              "cues": "Keep wrists stacked directly over elbows and press powerfully from chest level.",
+              "beginner_modification": "Lighter dumbbells or incline push-ups.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 9,
+              "name": "Barbell Bent-Over Row",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Back",
+                "Lats",
+                "Biceps"
+              ],
+              "equipment": "Barbell",
+              "cues": "Hinge cleanly at the hips and row the bar into your lower sternum without jerking.",
+              "beginner_modification": "Seated cable row.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 10,
+              "name": "Dumbbell Push Press",
+              "type": "Hybrid",
+              "muscle_groups": [
+                "Shoulders",
+                "Legs",
+                "Triceps"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Dip two inches in the knees and drive dumbbells overhead with crisp leg power.",
+              "beginner_modification": "Strict lighter dumbbell shoulder press.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 11,
+              "name": "Dumbbell Romanian Deadlift",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Hamstrings",
+                "Glutes"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Keep dumbbells skimming your shins and squeeze glutes tall at the top.",
+              "beginner_modification": "Bodyweight good mornings or light kettlebell deadlift.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 12,
+              "name": "Lat Pulldown (Wide Grip)",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Lats",
+                "Upper Back"
+              ],
+              "equipment": "Cable Machine",
+              "cues": "Drive elbows straight down toward your ribs with a proud chest.",
+              "beginner_modification": "Lighter stack weight with controlled tempo.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase_id": "cooldown",
+      "name": "Heart-Rate Recovery & Stretch",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Standing Quad Stretch",
+          "target": "Quadriceps",
+          "cues": "Switch sides halfway; keep knees close together and gently tuck your pelvis."
+        },
+        {
+          "order": 2,
+          "name": "Seated Hamstring Fold",
+          "target": "Hamstrings / Lower Back",
+          "cues": "Hinge from the hips with a long spine and exhale deeper into the stretch."
+        },
+        {
+          "order": 3,
+          "name": "Kneeling Hip Flexor Stretch",
+          "target": "Hip Flexors",
+          "cues": "Switch sides at 25 seconds; squeeze the trailing glute to open the front hip."
+        },
+        {
+          "order": 4,
+          "name": "Standing Calf Wall Stretch",
+          "target": "Calves / Achilles",
+          "cues": "Press the back heel firmly into the floor and lean forward gently; switch halfway."
+        },
+        {
+          "order": 5,
+          "name": "Child's Pose Deep Breathing",
+          "target": "Lats / Spine / Recovery",
+          "cues": "Inhale for four seconds through the nose and exhale slowly for six seconds."
+        }
+      ]
+    }
+  ]
+}

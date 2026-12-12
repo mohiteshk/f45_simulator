@@ -1,0 +1,355 @@
+{
+  "schema_version": "2.0",
+  "workout_id": "w2_d1_docklands_cardio",
+  "week": 2,
+  "day_number": 1,
+  "day_of_week": "Monday",
+  "name": "Week 2 Day 1: Docklands",
+  "f45_template": "Docklands",
+  "category": "Cardio",
+  "difficulty": "Intermediate",
+  "total_duration_sec": 2880,
+  "total_duration_min": 48,
+  "equipment_required": [
+    "Treadmill",
+    "Rowing Machine",
+    "Dumbbells",
+    "Cable Machine",
+    "Mat"
+  ],
+  "gym_setup_tips": [
+    "Pod 1: Use a treadmill for Deadmill/Incline sprints plus floor space beside it.",
+    "Pod 2: Claim a rowing machine and a pair of light-moderate dumbbells.",
+    "Pod 3: Use a cable station with a tricep rope and a mat."
+  ],
+  "game_system": null,
+  "phases": [
+    {
+      "phase_id": "warmup",
+      "name": "Dynamic Cardio Warm-Up",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "optional_swap": "5-min progressive row (18-24 SPM) or brisk incline treadmill walk.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Jumping Jacks",
+          "target": "Full Body / Heart Rate",
+          "cues": "Stay light on the balls of your feet and reach overhead fully."
+        },
+        {
+          "order": 2,
+          "name": "World's Greatest Stretch",
+          "target": "Hips / Thoracic Spine",
+          "cues": "Step into a deep lunge, drop the inside elbow, and rotate your chest to the ceiling."
+        },
+        {
+          "order": 3,
+          "name": "High Knees March to Jog",
+          "target": "Hip Flexors / Calves",
+          "cues": "Drive knees to hip height while pumping opposite arms briskly."
+        },
+        {
+          "order": 4,
+          "name": "Bodyweight Squat to Reach",
+          "target": "Quads / Glutes / Shoulders",
+          "cues": "Sit back into your heels and extend tall onto your toes at the top."
+        },
+        {
+          "order": 5,
+          "name": "Inchworm Walkouts",
+          "target": "Hamstrings / Core / Shoulders",
+          "cues": "Hinge at the hips, walk hands to a strong plank, and walk back smoothly."
+        }
+      ]
+    },
+    {
+      "phase_id": "main_workout",
+      "name": "Docklands Main Circuit",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 4,
+      "sets_per_station": 1,
+      "laps_per_pod": 4,
+      "work_sec": 60,
+      "rest_sec": 30,
+      "hydration_break_between_pods_sec": 60,
+      "duration_sec": 2280,
+      "timing_schedule": [
+        {
+          "lap": 1,
+          "sets": 1,
+          "work_sec": 60,
+          "rest_sec": 30
+        },
+        {
+          "lap": 2,
+          "sets": 1,
+          "work_sec": 30,
+          "rest_sec": 10
+        },
+        {
+          "lap": 3,
+          "sets": 1,
+          "work_sec": 20,
+          "rest_sec": 5
+        },
+        {
+          "lap": 4,
+          "sets": 1,
+          "work_sec": 20,
+          "rest_sec": 5
+        }
+      ],
+      "rotation_rule": "1 set per station, rotating 1-2-3-4 for 4 descending laps per pod: Lap 1 (60s/30s), Lap 2 (30s/10s), Lap 3 (20s/5s), Lap 4 (20s/5s). 60s hydration break between pods.",
+      "pods": [
+        {
+          "pod_number": 1,
+          "name": "Treadmill & Plyo Power",
+          "equipment": [
+            "Treadmill",
+            "Bodyweight"
+          ],
+          "duration_sec": 720,
+          "stations": [
+            {
+              "station_number": 1,
+              "name": "Deadmill Sprint",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Glutes",
+                "Quads",
+                "Calves"
+              ],
+              "equipment": "Treadmill",
+              "cues": "With the treadmill powered OFF, lean forward gripping the side rails and drive the belt powerfully (Sled Push swap).",
+              "beginner_modification": "Turn treadmill ON at 10% incline for a brisk power march.",
+              "treadmill_swap": "Max-incline treadmill run.",
+              "scoring": null
+            },
+            {
+              "station_number": 2,
+              "name": "Tuck Jumps",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Quads",
+                "Hip Flexors",
+                "Calves"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Pop off the floor rapidly and pull knees toward your chest, landing softly (Box Jump swap).",
+              "beginner_modification": "Bodyweight squat jumps or fast high knees.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 3,
+              "name": "Lateral Bunny Hops",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Calves",
+                "Quads"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Keep feet together and spring side to side over an imaginary line with quick ground contacts.",
+              "beginner_modification": "Step side-to-side with quick feet.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 4,
+              "name": "Speed Sprawls",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Full Body"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Drop rapidly to a high plank and snap back to an athletic stance without losing rhythm.",
+              "beginner_modification": "Step back to plank one foot at a time.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        },
+        {
+          "pod_number": 2,
+          "name": "Erg & Dumbbell Metabolic",
+          "equipment": [
+            "Rowing Machine",
+            "Dumbbells"
+          ],
+          "duration_sec": 720,
+          "stations": [
+            {
+              "station_number": 5,
+              "name": "Rowing Machine Max Meters",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Full Body"
+              ],
+              "equipment": "Rowing Machine",
+              "cues": "Keep your stroke rate crisp and push harder each lap as the interval drops.",
+              "beginner_modification": "Maintain steady, controlled strokes at 24 SPM.",
+              "treadmill_swap": "Stationary bike high-cadence sprint.",
+              "scoring": null
+            },
+            {
+              "station_number": 6,
+              "name": "Dumbbell Squat-to-Press",
+              "type": "Hybrid",
+              "muscle_groups": [
+                "Quads",
+                "Glutes",
+                "Shoulders"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Hold dumbbells at shoulders, squat deep, and drive explosively overhead (Deadball swap).",
+              "beginner_modification": "Use lighter dumbbells and slow the tempo.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 7,
+              "name": "Dumbbell Alternating Swings",
+              "type": "Hybrid",
+              "muscle_groups": [
+                "Glutes",
+                "Hamstrings",
+                "Core"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Hinge sharply and switch hands at the weightless apex at chest height.",
+              "beginner_modification": "Two-hand single dumbbell swings.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 8,
+              "name": "Fast Feet to Drop Squat",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Quads",
+                "Calves"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Chop your feet rapidly for 4 counts, then snap into a wide drop squat touching the floor.",
+              "beginner_modification": "March fast in place and perform controlled air squats.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        },
+        {
+          "pod_number": 3,
+          "name": "Cable Speed & Core Burn",
+          "equipment": [
+            "Cable Machine",
+            "Mat"
+          ],
+          "duration_sec": 720,
+          "stations": [
+            {
+              "station_number": 9,
+              "name": "Cable Rope Alternating Slams",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Shoulders",
+                "Core",
+                "Lats"
+              ],
+              "equipment": "Cable Machine",
+              "cues": "Drop into a half squat and drive the cable rope rapidly up and down (Battle Rope swap).",
+              "beginner_modification": "Lighter stack weight with controlled alternating pulls.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 10,
+              "name": "Cross-Body Mountain Climbers",
+              "type": "Core",
+              "muscle_groups": [
+                "Obliques",
+                "Core",
+                "Shoulders"
+              ],
+              "equipment": "Mat",
+              "cues": "Drive each knee diagonally toward the opposite elbow while keeping shoulders stacked over wrists.",
+              "beginner_modification": "Slow tempo or hands elevated on a bench.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 11,
+              "name": "V-Ups",
+              "type": "Core",
+              "muscle_groups": [
+                "Rectus Abdominis",
+                "Hip Flexors"
+              ],
+              "equipment": "Mat",
+              "cues": "Fold your torso and straight legs together simultaneously to touch your shins at the top.",
+              "beginner_modification": "Tuck crunches (bend knees as you sit up).",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 12,
+              "name": "Star Jumps",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Full Body"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Start crouched low and explode outward into a full X-shape mid-air.",
+              "beginner_modification": "Fast jumping jacks.",
+              "treadmill_swap": "Treadmill sprint.",
+              "scoring": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase_id": "cooldown",
+      "name": "Heart-Rate Recovery & Stretch",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Standing Quad Stretch",
+          "target": "Quadriceps",
+          "cues": "Switch sides halfway; keep knees close together and gently tuck your pelvis."
+        },
+        {
+          "order": 2,
+          "name": "Seated Hamstring Fold",
+          "target": "Hamstrings / Lower Back",
+          "cues": "Hinge from the hips with a long spine and exhale deeper into the stretch."
+        },
+        {
+          "order": 3,
+          "name": "Kneeling Hip Flexor Stretch",
+          "target": "Hip Flexors",
+          "cues": "Switch sides at 25 seconds; squeeze the trailing glute to open the front hip."
+        },
+        {
+          "order": 4,
+          "name": "Standing Calf Wall Stretch",
+          "target": "Calves / Achilles",
+          "cues": "Press the back heel firmly into the floor and lean forward gently; switch halfway."
+        },
+        {
+          "order": 5,
+          "name": "Child's Pose Deep Breathing",
+          "target": "Lats / Spine / Recovery",
+          "cues": "Inhale for four seconds through the nose and exhale slowly for six seconds."
+        }
+      ]
+    }
+  ]
+}

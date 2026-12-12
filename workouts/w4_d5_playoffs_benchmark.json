@@ -1,0 +1,362 @@
+{
+  "schema_version": "2.0",
+  "workout_id": "w4_d5_playoffs_benchmark",
+  "week": 4,
+  "day_number": 5,
+  "day_of_week": "Friday",
+  "name": "Week 4 Day 5: F45 Playoffs Benchmark (Gym Edition)",
+  "f45_template": "Playoffs",
+  "category": "GameSystem",
+  "difficulty": "Advanced",
+  "total_duration_sec": 1800,
+  "total_duration_min": 30,
+  "equipment_required": [
+    "Rowing Machine",
+    "Flat Bench",
+    "Pull-Up Bar",
+    "Dumbbells",
+    "Treadmill",
+    "Mat"
+  ],
+  "gym_setup_tips": [
+    "Playoffs is F45's official 10-station, 1000-point fitness benchmark (100 points max per station).",
+    "Lap 1 is a 70% effort Movement & Transition Rehearsal; Lap 2 is your OFFICIAL SCORED 10-MINUTE TEST.",
+    "Keep a notepad or your app's score tracker open during the 15s rest between stations on Lap 2."
+  ],
+  "game_system": {
+    "system_id": "PLAYOFFS",
+    "name": "F45 Playoffs (Commercial Gym Edition)",
+    "scoring_mode": "REP_AND_METER_BENCHMARK",
+    "scored_lap": 2,
+    "max_points_per_station": 100,
+    "total_max_points": 1000,
+    "leaderboard_metric": "total_points",
+    "team_mode": false,
+    "extensible_compatible_modes": [
+      "PEAK500",
+      "PLAYOFFS",
+      "GAMES_DAY"
+    ]
+  },
+  "phases": [
+    {
+      "phase_id": "warmup",
+      "name": "Full-Body Athletic Warm-Up",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "optional_swap": "5-min easy row or treadmill jog building to 70% effort in the final minute.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Lateral Shuffle & Reach",
+          "target": "Adductors / Heart Rate",
+          "cues": "Stay low in an athletic stance and move laterally without crossing your feet."
+        },
+        {
+          "order": 2,
+          "name": "Inchworm to Push-Up",
+          "target": "Hamstrings / Chest / Core",
+          "cues": "Walk out to a solid plank, perform one clean push-up, and hinge back up."
+        },
+        {
+          "order": 3,
+          "name": "Alternating Lunge with Twist",
+          "target": "Hips / Thoracic Spine",
+          "cues": "Rotate your torso toward the front knee while keeping hips square."
+        },
+        {
+          "order": 4,
+          "name": "Air Squats with Calf Raise",
+          "target": "Quads / Glutes / Calves",
+          "cues": "Drop to parallel and finish tall on the balls of your feet."
+        },
+        {
+          "order": 5,
+          "name": "Mountain Climbers (Controlled)",
+          "target": "Core / Hip Flexors",
+          "cues": "Keep shoulders stacked over wrists and drive knees smoothly toward your chest."
+        }
+      ]
+    },
+    {
+      "phase_id": "main_workout",
+      "name": "Playoffs Main Circuit",
+      "movement_system": "FOLLOW_THE_LEADER",
+      "total_pods": 1,
+      "stations_per_pod": 10,
+      "sets_per_station": 1,
+      "laps_per_pod": 2,
+      "work_sec": 45,
+      "rest_sec": 15,
+      "hydration_break_between_pods_sec": 0,
+      "duration_sec": 1200,
+      "timing_schedule": null,
+      "rotation_rule": "Playoffs Benchmark: Follow-The-Leader across Stations 1-10 (45s work / 15s rest). Lap 1 = 70% Movement Rehearsal; Lap 2 = Official 100% Scored Playoffs Test (log reps/meters during each 15s transition).",
+      "pods": [
+        {
+          "pod_number": 1,
+          "name": "Official 10-Station Playoffs Arena",
+          "equipment": [
+            "Rowing Machine",
+            "Flat Bench",
+            "Pull-Up Bar",
+            "Dumbbells",
+            "Treadmill",
+            "Mat"
+          ],
+          "duration_sec": 1200,
+          "stations": [
+            {
+              "station_number": 1,
+              "name": "Rowing Machine (Max Meters)",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Full Body"
+              ],
+              "equipment": "Rowing Machine",
+              "cues": "Pull maximally for 45 seconds; record total meters displayed on the erg monitor.",
+              "beginner_modification": "Row at steady 24-26 SPM and log meters.",
+              "treadmill_swap": "Treadmill max-distance sprint.",
+              "scoring": {
+                "metric": "meters",
+                "target_for_100_pts": 250,
+                "points_per_unit": 0.4,
+                "max_points": 100,
+                "official_playoffs_station": 1
+              }
+            },
+            {
+              "station_number": 2,
+              "name": "Bench Hop / Lateral Hop-Overs",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Calves",
+                "Quads",
+                "Core"
+              ],
+              "equipment": "Flat Bench",
+              "cues": "Grip bench edges and hop both feet cleanly over the bench side-to-side (or lateral floor hops over a dumbbell).",
+              "beginner_modification": "Step over a low dumbbell or perform lateral skater hops.",
+              "treadmill_swap": null,
+              "scoring": {
+                "metric": "reps",
+                "target_for_100_pts": 60,
+                "points_per_unit": 1.67,
+                "max_points": 100,
+                "official_playoffs_station": 2
+              }
+            },
+            {
+              "station_number": 3,
+              "name": "Push-Up Knee Tucks (or Mountain Climber Push-Ups)",
+              "type": "Hybrid",
+              "muscle_groups": [
+                "Chest",
+                "Core",
+                "Shoulders"
+              ],
+              "equipment": "Mat",
+              "cues": "Perform one full chest-to-floor push-up followed by a double-knee tuck (TRX/Suspension swap).",
+              "beginner_modification": "Incline bench push-up plus alternating knee drive.",
+              "treadmill_swap": null,
+              "scoring": {
+                "metric": "reps",
+                "target_for_100_pts": 30,
+                "points_per_unit": 3.33,
+                "max_points": 100,
+                "official_playoffs_station": 3
+              }
+            },
+            {
+              "station_number": 4,
+              "name": "Lateral Hops (Bodyweight)",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Calves",
+                "Quads",
+                "Agility"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Hop side-to-side continuously over a line or mat edge with both feet together.",
+              "beginner_modification": "Quick lateral step-overs.",
+              "treadmill_swap": null,
+              "scoring": {
+                "metric": "reps",
+                "target_for_100_pts": 80,
+                "points_per_unit": 1.25,
+                "max_points": 100,
+                "official_playoffs_station": 4
+              }
+            },
+            {
+              "station_number": 5,
+              "name": "Bodyweight Squat Jumps (Box Jump Swap)",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Quads",
+                "Glutes",
+                "Calves"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Drop to parallel and explode vertically with full hip extension every rep (Playoffs Box Jump swap).",
+              "beginner_modification": "Fast full-depth bodyweight air squats.",
+              "treadmill_swap": null,
+              "scoring": {
+                "metric": "reps",
+                "target_for_100_pts": 40,
+                "points_per_unit": 2.5,
+                "max_points": 100,
+                "official_playoffs_station": 5
+              }
+            },
+            {
+              "station_number": 6,
+              "name": "Pull-Ups (Chin Over Bar)",
+              "type": "Resistance",
+              "muscle_groups": [
+                "Lats",
+                "Biceps",
+                "Core"
+              ],
+              "equipment": "Pull-Up Bar",
+              "cues": "Pull cleanly from straight arms until chin clears the bar; count every strict rep.",
+              "beginner_modification": "Inverted barbell rack rows or lat pulldown at 50% bodyweight.",
+              "treadmill_swap": null,
+              "scoring": {
+                "metric": "reps",
+                "target_for_100_pts": 25,
+                "points_per_unit": 4.0,
+                "max_points": 100,
+                "official_playoffs_station": 6
+              }
+            },
+            {
+              "station_number": 7,
+              "name": "Dumbbell Squat-to-Press (Thrusters)",
+              "type": "Hybrid",
+              "muscle_groups": [
+                "Quads",
+                "Glutes",
+                "Shoulders"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Squat to parallel and lock out both dumbbells overhead (Playoffs Barbell/Dumbbell Squat Press).",
+              "beginner_modification": "Use lighter dumbbells (5-8 kg each).",
+              "treadmill_swap": null,
+              "scoring": {
+                "metric": "reps",
+                "target_for_100_pts": 30,
+                "points_per_unit": 3.33,
+                "max_points": 100,
+                "official_playoffs_station": 7
+              }
+            },
+            {
+              "station_number": 8,
+              "name": "Dumbbell Ground-to-Overhead (Deadball Over-Shoulder Swap)",
+              "type": "Hybrid",
+              "muscle_groups": [
+                "Full Body",
+                "Posterior Chain"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Tap dumbbells to the floor outside feet and drive explosively to full overhead lockout.",
+              "beginner_modification": "Single moderate dumbbell ground-to-overhead.",
+              "treadmill_swap": null,
+              "scoring": {
+                "metric": "reps",
+                "target_for_100_pts": 25,
+                "points_per_unit": 4.0,
+                "max_points": 100,
+                "official_playoffs_station": 8
+              }
+            },
+            {
+              "station_number": 9,
+              "name": "Deadmill Sprint / Sprint Shuttle (10m)",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Glutes",
+                "Hamstrings",
+                "Cardio"
+              ],
+              "equipment": "Treadmill",
+              "cues": "Drive the powered-off treadmill belt at max effort (or 10m floor shuttle runs) for 45 seconds.",
+              "beginner_modification": "12% incline treadmill fast run/march.",
+              "treadmill_swap": "10m floor shuttle sprints (count laps).",
+              "scoring": {
+                "metric": "meters",
+                "target_for_100_pts": 150,
+                "points_per_unit": 0.67,
+                "max_points": 100,
+                "official_playoffs_station": 9
+              }
+            },
+            {
+              "station_number": 10,
+              "name": "Russian Twists (Weighted Dumbbell)",
+              "type": "Core",
+              "muscle_groups": [
+                "Obliques",
+                "Core"
+              ],
+              "equipment": "Dumbbells, Mat",
+              "cues": "Tap the dumbbell cleanly to the mat on each side with feet elevated; every 2 taps = 1 rep.",
+              "beginner_modification": "Bodyweight twists with heels resting on the mat.",
+              "treadmill_swap": null,
+              "scoring": {
+                "metric": "reps",
+                "target_for_100_pts": 60,
+                "points_per_unit": 1.67,
+                "max_points": 100,
+                "official_playoffs_station": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase_id": "cooldown",
+      "name": "Heart-Rate Recovery & Stretch",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Standing Quad Stretch",
+          "target": "Quadriceps",
+          "cues": "Switch sides halfway; keep knees close together and gently tuck your pelvis."
+        },
+        {
+          "order": 2,
+          "name": "Seated Hamstring Fold",
+          "target": "Hamstrings / Lower Back",
+          "cues": "Hinge from the hips with a long spine and exhale deeper into the stretch."
+        },
+        {
+          "order": 3,
+          "name": "Kneeling Hip Flexor Stretch",
+          "target": "Hip Flexors",
+          "cues": "Switch sides at 25 seconds; squeeze the trailing glute to open the front hip."
+        },
+        {
+          "order": 4,
+          "name": "Standing Calf Wall Stretch",
+          "target": "Calves / Achilles",
+          "cues": "Press the back heel firmly into the floor and lean forward gently; switch halfway."
+        },
+        {
+          "order": 5,
+          "name": "Child's Pose Deep Breathing",
+          "target": "Lats / Spine / Recovery",
+          "cues": "Inhale for four seconds through the nose and exhale slowly for six seconds."
+        }
+      ]
+    }
+  ]
+}

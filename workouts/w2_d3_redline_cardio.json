@@ -1,0 +1,296 @@
+{
+  "schema_version": "2.0",
+  "workout_id": "w2_d3_redline_cardio",
+  "week": 2,
+  "day_number": 3,
+  "day_of_week": "Wednesday",
+  "name": "Week 2 Day 3: Redline",
+  "f45_template": "Redline",
+  "category": "Cardio",
+  "difficulty": "Advanced",
+  "total_duration_sec": 2760,
+  "total_duration_min": 46,
+  "equipment_required": [
+    "Rowing Machine",
+    "Stationary Bike",
+    "Treadmill",
+    "Dumbbells",
+    "Kettlebell",
+    "Cable Machine",
+    "Mat"
+  ],
+  "gym_setup_tips": [
+    "Redline is F45's brutal escalating-work, micro-rest cardio gauntlet (5s rest between sets, 20s to move stations).",
+    "Keep a water bottle and towel with you as you progress numerically through the 9 stations."
+  ],
+  "game_system": null,
+  "phases": [
+    {
+      "phase_id": "warmup",
+      "name": "Dynamic Cardio Warm-Up",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "optional_swap": "5-min progressive row (18-24 SPM) or brisk incline treadmill walk.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Jumping Jacks",
+          "target": "Full Body / Heart Rate",
+          "cues": "Stay light on the balls of your feet and reach overhead fully."
+        },
+        {
+          "order": 2,
+          "name": "World's Greatest Stretch",
+          "target": "Hips / Thoracic Spine",
+          "cues": "Step into a deep lunge, drop the inside elbow, and rotate your chest to the ceiling."
+        },
+        {
+          "order": 3,
+          "name": "High Knees March to Jog",
+          "target": "Hip Flexors / Calves",
+          "cues": "Drive knees to hip height while pumping opposite arms briskly."
+        },
+        {
+          "order": 4,
+          "name": "Bodyweight Squat to Reach",
+          "target": "Quads / Glutes / Shoulders",
+          "cues": "Sit back into your heels and extend tall onto your toes at the top."
+        },
+        {
+          "order": 5,
+          "name": "Inchworm Walkouts",
+          "target": "Hamstrings / Core / Shoulders",
+          "cues": "Hinge at the hips, walk hands to a strong plank, and walk back smoothly."
+        }
+      ]
+    },
+    {
+      "phase_id": "main_workout",
+      "name": "Redline Main Circuit",
+      "movement_system": "RACETRACK",
+      "total_pods": 1,
+      "stations_per_pod": 9,
+      "sets_per_station": 5,
+      "laps_per_pod": 1,
+      "work_sec": 20,
+      "rest_sec": 5,
+      "hydration_break_between_pods_sec": 0,
+      "duration_sec": 2160,
+      "timing_schedule": [
+        {
+          "set": 1,
+          "work_sec": 20,
+          "rest_sec": 5
+        },
+        {
+          "set": 2,
+          "work_sec": 30,
+          "rest_sec": 5
+        },
+        {
+          "set": 3,
+          "work_sec": 40,
+          "rest_sec": 5
+        },
+        {
+          "set": 4,
+          "work_sec": 50,
+          "rest_sec": 5
+        },
+        {
+          "set": 5,
+          "work_sec": 60,
+          "rest_sec": 20
+        }
+      ],
+      "rotation_rule": "Racetrack Escalation: Complete all 5 escalating sets at each station (20/5, 30/5, 40/5, 50/5, 60/20) before advancing numerically 1 through 9 for 1 lap.",
+      "pods": [
+        {
+          "pod_number": 1,
+          "name": "Redline 9-Station Escalation",
+          "equipment": [
+            "Rowing Machine",
+            "Stationary Bike",
+            "Treadmill",
+            "Dumbbells",
+            "Kettlebell",
+            "Cable Machine",
+            "Mat"
+          ],
+          "duration_sec": 2160,
+          "stations": [
+            {
+              "station_number": 1,
+              "name": "Rowing Machine Escalation",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Full Body"
+              ],
+              "equipment": "Rowing Machine",
+              "cues": "Pace Set 1-2 smartly so you can hold strong power through the 50s and 60s sets.",
+              "beginner_modification": "Keep stroke rate steady at 22-25 SPM.",
+              "treadmill_swap": "Treadmill tempo run.",
+              "scoring": null
+            },
+            {
+              "station_number": 2,
+              "name": "Bodyweight Squat Jumps",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Quads",
+                "Glutes"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Focus on soft, rhythmic landings to preserve your legs for the 60-second finisher (Box Jump swap).",
+              "beginner_modification": "Tempo air squats.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 3,
+              "name": "Stationary Bike Climb",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Quads",
+                "Cardio"
+              ],
+              "equipment": "Stationary Bike",
+              "cues": "Increase resistance slightly on every set while holding 85+ RPM.",
+              "beginner_modification": "Keep light-moderate resistance throughout.",
+              "treadmill_swap": "Rowing machine.",
+              "scoring": null
+            },
+            {
+              "station_number": 4,
+              "name": "Cable Straight-Arm Pulldown (Fast Tempo)",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Lats",
+                "Core"
+              ],
+              "equipment": "Cable Machine",
+              "cues": "Mimic a SkiErg stroke by hinging slightly and pulling explosively down to your thighs (SkiErg swap).",
+              "beginner_modification": "Lighten weight and keep smooth rhythm.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 5,
+              "name": "Burpees",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Full Body"
+              ],
+              "equipment": "Mat",
+              "cues": "Find a repeatable breathing cadence\u2014don't redline in the first 20 seconds.",
+              "beginner_modification": "Incline bench step-back burpees.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 6,
+              "name": "Kettlebell Swings",
+              "type": "Hybrid",
+              "muscle_groups": [
+                "Glutes",
+                "Hamstrings",
+                "Core"
+              ],
+              "equipment": "Kettlebell",
+              "cues": "Snap hips briskly and exhale sharply at the top of every swing.",
+              "beginner_modification": "Lighter dumbbell swings.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 7,
+              "name": "Max-Incline Treadmill Power March",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Glutes",
+                "Calves",
+                "Cardio"
+              ],
+              "equipment": "Treadmill",
+              "cues": "Pump arms strongly up a 12-15% incline without holding the rails (Sled Push swap).",
+              "beginner_modification": "6-8% incline brisk walk.",
+              "treadmill_swap": "Heavy dumbbell bear crawl.",
+              "scoring": null
+            },
+            {
+              "station_number": 8,
+              "name": "Dumbbell Shadow Boxing",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Shoulders",
+                "Core"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Keep light dumbbells moving nonstop with crisp jabs, crosses, and uppercuts (Battle Rope swap).",
+              "beginner_modification": "Bodyweight shadow boxing.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 9,
+              "name": "Mountain Climbers",
+              "type": "Core",
+              "muscle_groups": [
+                "Core",
+                "Shoulders",
+                "Hip Flexors"
+              ],
+              "equipment": "Mat",
+              "cues": "Keep hips low and drive knees steadily through the final 60-second burnout.",
+              "beginner_modification": "Elevated hands on a flat bench.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase_id": "cooldown",
+      "name": "Heart-Rate Recovery & Stretch",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Standing Quad Stretch",
+          "target": "Quadriceps",
+          "cues": "Switch sides halfway; keep knees close together and gently tuck your pelvis."
+        },
+        {
+          "order": 2,
+          "name": "Seated Hamstring Fold",
+          "target": "Hamstrings / Lower Back",
+          "cues": "Hinge from the hips with a long spine and exhale deeper into the stretch."
+        },
+        {
+          "order": 3,
+          "name": "Kneeling Hip Flexor Stretch",
+          "target": "Hip Flexors",
+          "cues": "Switch sides at 25 seconds; squeeze the trailing glute to open the front hip."
+        },
+        {
+          "order": 4,
+          "name": "Standing Calf Wall Stretch",
+          "target": "Calves / Achilles",
+          "cues": "Press the back heel firmly into the floor and lean forward gently; switch halfway."
+        },
+        {
+          "order": 5,
+          "name": "Child's Pose Deep Breathing",
+          "target": "Lats / Spine / Recovery",
+          "cues": "Inhale for four seconds through the nose and exhale slowly for six seconds."
+        }
+      ]
+    }
+  ]
+}

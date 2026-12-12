@@ -1,0 +1,298 @@
+{
+  "schema_version": "2.0",
+  "workout_id": "w4_d3_redline_peak_cardio",
+  "week": 4,
+  "day_number": 3,
+  "day_of_week": "Wednesday",
+  "name": "Week 4 Day 3: Redline (Peak Week)",
+  "f45_template": "Redline",
+  "category": "Cardio",
+  "difficulty": "Advanced",
+  "total_duration_sec": 2760,
+  "total_duration_min": 46,
+  "equipment_required": [
+    "Rowing Machine",
+    "Stationary Bike",
+    "Treadmill",
+    "Dumbbells",
+    "Kettlebell",
+    "Cable Machine",
+    "Mat"
+  ],
+  "gym_setup_tips": [
+    "Peak Week Redline swaps in higher-skill conditioning movements to test your Week 4 aerobic ceiling.",
+    "Respect the 5-second micro-rests\u2014stay planted at your station until the 20s transition bell."
+  ],
+  "game_system": null,
+  "phases": [
+    {
+      "phase_id": "warmup",
+      "name": "Dynamic Cardio Warm-Up",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "optional_swap": "5-min progressive row (18-24 SPM) or brisk incline treadmill walk.",
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Jumping Jacks",
+          "target": "Full Body / Heart Rate",
+          "cues": "Stay light on the balls of your feet and reach overhead fully."
+        },
+        {
+          "order": 2,
+          "name": "World's Greatest Stretch",
+          "target": "Hips / Thoracic Spine",
+          "cues": "Step into a deep lunge, drop the inside elbow, and rotate your chest to the ceiling."
+        },
+        {
+          "order": 3,
+          "name": "High Knees March to Jog",
+          "target": "Hip Flexors / Calves",
+          "cues": "Drive knees to hip height while pumping opposite arms briskly."
+        },
+        {
+          "order": 4,
+          "name": "Bodyweight Squat to Reach",
+          "target": "Quads / Glutes / Shoulders",
+          "cues": "Sit back into your heels and extend tall onto your toes at the top."
+        },
+        {
+          "order": 5,
+          "name": "Inchworm Walkouts",
+          "target": "Hamstrings / Core / Shoulders",
+          "cues": "Hinge at the hips, walk hands to a strong plank, and walk back smoothly."
+        }
+      ]
+    },
+    {
+      "phase_id": "main_workout",
+      "name": "Redline Main Circuit",
+      "movement_system": "RACETRACK",
+      "total_pods": 1,
+      "stations_per_pod": 9,
+      "sets_per_station": 5,
+      "laps_per_pod": 1,
+      "work_sec": 20,
+      "rest_sec": 5,
+      "hydration_break_between_pods_sec": 0,
+      "duration_sec": 2160,
+      "timing_schedule": [
+        {
+          "set": 1,
+          "work_sec": 20,
+          "rest_sec": 5
+        },
+        {
+          "set": 2,
+          "work_sec": 30,
+          "rest_sec": 5
+        },
+        {
+          "set": 3,
+          "work_sec": 40,
+          "rest_sec": 5
+        },
+        {
+          "set": 4,
+          "work_sec": 50,
+          "rest_sec": 5
+        },
+        {
+          "set": 5,
+          "work_sec": 60,
+          "rest_sec": 20
+        }
+      ],
+      "rotation_rule": "Racetrack Escalation: Complete all 5 escalating sets at each station (20/5, 30/5, 40/5, 50/5, 60/20) before advancing numerically 1 through 9 for 1 lap.",
+      "pods": [
+        {
+          "pod_number": 1,
+          "name": "Redline Peak 9-Station Gauntlet",
+          "equipment": [
+            "Rowing Machine",
+            "Stationary Bike",
+            "Treadmill",
+            "Dumbbells",
+            "Kettlebell",
+            "Cable Machine",
+            "Mat"
+          ],
+          "duration_sec": 2160,
+          "stations": [
+            {
+              "station_number": 1,
+              "name": "Rowing Machine Max-Output",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Full Body"
+              ],
+              "equipment": "Rowing Machine",
+              "cues": "Beat your Week 2 Redline meters by holding a sharper leg drive through Set 5.",
+              "beginner_modification": "Steady 24 SPM aerobic row.",
+              "treadmill_swap": "Treadmill tempo run.",
+              "scoring": null
+            },
+            {
+              "station_number": 2,
+              "name": "Broad Jump to Squat Pulse",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Quads",
+                "Glutes",
+                "Calves"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Leap forward, hit one deep squat pulse, and jog back rapidly (Box Jump swap).",
+              "beginner_modification": "Stationary air squats.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 3,
+              "name": "Stationary Bike High-Cadence Push",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Quads",
+                "Cardio"
+              ],
+              "equipment": "Stationary Bike",
+              "cues": "Stay above 95 RPM across all five sets with minimal drop-off.",
+              "beginner_modification": "80 RPM moderate resistance.",
+              "treadmill_swap": "Rowing machine.",
+              "scoring": null
+            },
+            {
+              "station_number": 4,
+              "name": "Cable Rope Alternating Slams",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Shoulders",
+                "Core",
+                "Lats"
+              ],
+              "equipment": "Cable Machine",
+              "cues": "Keep an athletic squat stance and whip the rope ends nonstop (Battle Rope swap).",
+              "beginner_modification": "Lighter stack weight.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 5,
+              "name": "Dumbbell Devil's Press (Light-Moderate)",
+              "type": "Hybrid",
+              "muscle_groups": [
+                "Full Body"
+              ],
+              "equipment": "Dumbbells",
+              "cues": "Drop into a burpee on the dumbbells, jump feet wide, and swing-snatch both dumbbells overhead.",
+              "beginner_modification": "Dumbbell ground-to-overhead without the burpee.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 6,
+              "name": "Kettlebell Alternating Swings",
+              "type": "Hybrid",
+              "muscle_groups": [
+                "Glutes",
+                "Hamstrings",
+                "Core"
+              ],
+              "equipment": "Kettlebell",
+              "cues": "Switch hands smoothly at chest height while keeping your hip snap explosive (SkiErg swap).",
+              "beginner_modification": "Two-hand kettlebell swings.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 7,
+              "name": "Deadmill Sprint",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Glutes",
+                "Quads",
+                "Calves"
+              ],
+              "equipment": "Treadmill",
+              "cues": "Drive the powered-off belt relentlessly with forward lean and full strides (Sled Push swap).",
+              "beginner_modification": "10% incline treadmill power walk.",
+              "treadmill_swap": "Heavy dumbbell bear crawl.",
+              "scoring": null
+            },
+            {
+              "station_number": 8,
+              "name": "Lateral Skater Hops",
+              "type": "Cardio",
+              "muscle_groups": [
+                "Glutes",
+                "Adductors",
+                "Calves"
+              ],
+              "equipment": "Bodyweight",
+              "cues": "Bound wide side to side and touch the floor lightly on every landing.",
+              "beginner_modification": "Quick lateral steps without jumping.",
+              "treadmill_swap": null,
+              "scoring": null
+            },
+            {
+              "station_number": 9,
+              "name": "V-Up to Bicycle Crunch Combo",
+              "type": "Core",
+              "muscle_groups": [
+                "Core",
+                "Obliques"
+              ],
+              "equipment": "Mat",
+              "cues": "Alternate 2 crisp V-ups with 4 bicycle crunches through the final 60-second burn.",
+              "beginner_modification": "Continuous controlled bicycle crunches.",
+              "treadmill_swap": null,
+              "scoring": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase_id": "cooldown",
+      "name": "Heart-Rate Recovery & Stretch",
+      "duration_sec": 300,
+      "work_sec": 50,
+      "transition_sec": 10,
+      "rounds": 1,
+      "exercises": [
+        {
+          "order": 1,
+          "name": "Standing Quad Stretch",
+          "target": "Quadriceps",
+          "cues": "Switch sides halfway; keep knees close together and gently tuck your pelvis."
+        },
+        {
+          "order": 2,
+          "name": "Seated Hamstring Fold",
+          "target": "Hamstrings / Lower Back",
+          "cues": "Hinge from the hips with a long spine and exhale deeper into the stretch."
+        },
+        {
+          "order": 3,
+          "name": "Kneeling Hip Flexor Stretch",
+          "target": "Hip Flexors",
+          "cues": "Switch sides at 25 seconds; squeeze the trailing glute to open the front hip."
+        },
+        {
+          "order": 4,
+          "name": "Standing Calf Wall Stretch",
+          "target": "Calves / Achilles",
+          "cues": "Press the back heel firmly into the floor and lean forward gently; switch halfway."
+        },
+        {
+          "order": 5,
+          "name": "Child's Pose Deep Breathing",
+          "target": "Lats / Spine / Recovery",
+          "cues": "Inhale for four seconds through the nose and exhale slowly for six seconds."
+        }
+      ]
+    }
+  ]
+}

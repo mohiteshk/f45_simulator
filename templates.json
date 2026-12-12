@@ -1,0 +1,328 @@
+{
+  "schema_version": "2.0",
+  "description": "Reusable F45 workout timing & movement-system templates decoupled from weekly exercise pools.",
+  "templates": {
+    "Athletica_20_10": {
+      "category": "Cardio",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 3,
+      "sets_per_station": 4,
+      "laps_per_pod": 2,
+      "work_sec": 20,
+      "rest_sec": 10,
+      "hydration_break_between_pods_sec": 60,
+      "timing_schedule": null
+    },
+    "Athletica_45_15": {
+      "category": "Cardio",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 3,
+      "sets_per_station": 2,
+      "laps_per_pod": 2,
+      "work_sec": 45,
+      "rest_sec": 15,
+      "hydration_break_between_pods_sec": 60,
+      "timing_schedule": null
+    },
+    "Docklands": {
+      "category": "Cardio",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 4,
+      "sets_per_station": 1,
+      "laps_per_pod": 4,
+      "work_sec": 60,
+      "rest_sec": 30,
+      "hydration_break_between_pods_sec": 60,
+      "timing_schedule": [
+        {
+          "lap": 1,
+          "sets": 1,
+          "work_sec": 60,
+          "rest_sec": 30
+        },
+        {
+          "lap": 2,
+          "sets": 1,
+          "work_sec": 30,
+          "rest_sec": 10
+        },
+        {
+          "lap": 3,
+          "sets": 1,
+          "work_sec": 20,
+          "rest_sec": 5
+        },
+        {
+          "lap": 4,
+          "sets": 1,
+          "work_sec": 20,
+          "rest_sec": 5
+        }
+      ]
+    },
+    "Varsity": {
+      "category": "Cardio",
+      "movement_system": "RACETRACK",
+      "total_pods": 1,
+      "stations_per_pod": 9,
+      "sets_per_station": 3,
+      "laps_per_pod": 3,
+      "work_sec": 20,
+      "rest_sec": 10,
+      "hydration_break_between_pods_sec": 0,
+      "timing_schedule": [
+        {
+          "lap": 1,
+          "sets": 3,
+          "work_sec": 20,
+          "rest_sec": 10
+        },
+        {
+          "lap": 2,
+          "sets": 1,
+          "work_sec": 40,
+          "rest_sec": 20
+        },
+        {
+          "lap": 3,
+          "sets": 1,
+          "work_sec": 60,
+          "rest_sec": 30
+        }
+      ]
+    },
+    "Redline": {
+      "category": "Cardio",
+      "movement_system": "RACETRACK",
+      "total_pods": 1,
+      "stations_per_pod": 9,
+      "sets_per_station": 5,
+      "laps_per_pod": 1,
+      "work_sec": 20,
+      "rest_sec": 5,
+      "hydration_break_between_pods_sec": 0,
+      "timing_schedule": [
+        {
+          "set": 1,
+          "work_sec": 20,
+          "rest_sec": 5
+        },
+        {
+          "set": 2,
+          "work_sec": 30,
+          "rest_sec": 5
+        },
+        {
+          "set": 3,
+          "work_sec": 40,
+          "rest_sec": 5
+        },
+        {
+          "set": 4,
+          "work_sec": 50,
+          "rest_sec": 5
+        },
+        {
+          "set": 5,
+          "work_sec": 60,
+          "rest_sec": 20
+        }
+      ]
+    },
+    "Abacus": {
+      "category": "Cardio",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 2,
+      "sets_per_station": 10,
+      "laps_per_pod": 1,
+      "work_sec": 20,
+      "rest_sec": 10,
+      "hydration_break_between_pods_sec": 60,
+      "timing_schedule": [
+        {
+          "set": 1,
+          "work_sec": 20,
+          "rest_sec": 10
+        },
+        {
+          "set": 2,
+          "work_sec": 22,
+          "rest_sec": 10
+        },
+        {
+          "set": 3,
+          "work_sec": 24,
+          "rest_sec": 10
+        },
+        {
+          "set": 4,
+          "work_sec": 26,
+          "rest_sec": 10
+        },
+        {
+          "set": 5,
+          "work_sec": 28,
+          "rest_sec": 10
+        },
+        {
+          "set": 6,
+          "work_sec": 28,
+          "rest_sec": 10
+        },
+        {
+          "set": 7,
+          "work_sec": 26,
+          "rest_sec": 10
+        },
+        {
+          "set": 8,
+          "work_sec": 24,
+          "rest_sec": 10
+        },
+        {
+          "set": 9,
+          "work_sec": 22,
+          "rest_sec": 10
+        },
+        {
+          "set": 10,
+          "work_sec": 20,
+          "rest_sec": 10
+        }
+      ]
+    },
+    "Romans": {
+      "category": "Resistance",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 3,
+      "sets_per_station": 2,
+      "laps_per_pod": 2,
+      "work_sec": 35,
+      "rest_sec": 25,
+      "hydration_break_between_pods_sec": 60,
+      "timing_schedule": null
+    },
+    "Panthers": {
+      "category": "Resistance",
+      "movement_system": "RACETRACK",
+      "total_pods": 1,
+      "stations_per_pod": 12,
+      "sets_per_station": 3,
+      "laps_per_pod": 1,
+      "work_sec": 35,
+      "rest_sec": 20,
+      "hydration_break_between_pods_sec": 0,
+      "timing_schedule": null
+    },
+    "Red_Diamond": {
+      "category": "Resistance",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 3,
+      "sets_per_station": 4,
+      "laps_per_pod": 1,
+      "work_sec": 45,
+      "rest_sec": 15,
+      "hydration_break_between_pods_sec": 60,
+      "timing_schedule": [
+        {
+          "set": 1,
+          "work_sec": 45,
+          "rest_sec": 15
+        },
+        {
+          "set": 2,
+          "work_sec": 40,
+          "rest_sec": 20
+        },
+        {
+          "set": 3,
+          "work_sec": 35,
+          "rest_sec": 25
+        },
+        {
+          "set": 4,
+          "work_sec": 30,
+          "rest_sec": 30
+        }
+      ]
+    },
+    "Tokyo_Disco": {
+      "category": "Resistance",
+      "movement_system": "POD_BASED",
+      "total_pods": 2,
+      "stations_per_pod": 6,
+      "sets_per_station": 3,
+      "laps_per_pod": 1,
+      "work_sec": 35,
+      "rest_sec": 25,
+      "hydration_break_between_pods_sec": 60,
+      "timing_schedule": null
+    },
+    "Wingman": {
+      "category": "Resistance",
+      "movement_system": "POD_BASED",
+      "total_pods": 3,
+      "stations_per_pod": 4,
+      "sets_per_station": 1,
+      "laps_per_pod": 3,
+      "work_sec": 35,
+      "rest_sec": 20,
+      "hydration_break_between_pods_sec": 60,
+      "timing_schedule": null
+    },
+    "Pipeline": {
+      "category": "Hybrid",
+      "movement_system": "FOLLOW_THE_LEADER",
+      "total_pods": 1,
+      "stations_per_pod": 9,
+      "sets_per_station": 1,
+      "laps_per_pod": 4,
+      "work_sec": 40,
+      "rest_sec": 20,
+      "hydration_break_between_pods_sec": 0,
+      "timing_schedule": null
+    },
+    "Quarterbacks": {
+      "category": "Hybrid",
+      "movement_system": "POD_BASED",
+      "total_pods": 2,
+      "stations_per_pod": 6,
+      "sets_per_station": 1,
+      "laps_per_pod": 2,
+      "work_sec": 60,
+      "rest_sec": 25,
+      "hydration_break_between_pods_sec": 60,
+      "timing_schedule": null
+    },
+    "Hollywood": {
+      "category": "Hybrid",
+      "movement_system": "FOLLOW_THE_LEADER",
+      "total_pods": 1,
+      "stations_per_pod": 18,
+      "sets_per_station": 1,
+      "laps_per_pod": 3,
+      "work_sec": 40,
+      "rest_sec": 15,
+      "hydration_break_between_pods_sec": 0,
+      "timing_schedule": null
+    },
+    "Playoffs": {
+      "category": "GameSystem",
+      "movement_system": "FOLLOW_THE_LEADER",
+      "total_pods": 1,
+      "stations_per_pod": 10,
+      "sets_per_station": 1,
+      "laps_per_pod": 2,
+      "work_sec": 45,
+      "rest_sec": 15,
+      "hydration_break_between_pods_sec": 0,
+      "timing_schedule": null
+    }
+  }
+}

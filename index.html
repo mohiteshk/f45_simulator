@@ -1703,9 +1703,10 @@
           <button class="s-btn s-btn-danger" id="removeClipBtn" disabled>🗑 Remove Clip</button>
         </div>
         <div class="wakelock-meta">
-          <span>CDN GIF Index</span>
-          <span id="cdnStatusText">Connecting…</span>
+          <span>Offline GIF Pack</span>
+          <span id="cdnStatusText">Checking…</span>
         </div>
+        <a class="s-btn" href="gif_audit.html" target="_blank" rel="noopener" style="text-decoration:none;">🔍 Audit / Flag GIFs</a>
       </div>
 
       <!-- Equipment Needed -->
@@ -1760,6 +1761,7 @@
       masterIndex: null,
       templates: null,
       gameSystems: null,
+      exerciseGifMap: {},
       workoutsById: new Map(),
       sourceMode: "unknown"
     };
@@ -1772,15 +1774,19 @@
         const master = await res.json();
         DB.masterIndex = master;
 
-        const [tplRes, gsRes] = await Promise.allSettled([
+        const [tplRes, gsRes, gifMapRes] = await Promise.allSettled([
           fetch("./templates.json", { cache: "no-store" }),
-          fetch("./game_systems_schema.json", { cache: "no-store" })
+          fetch("./game_systems_schema.json", { cache: "no-store" }),
+          fetch("./exercise_gif_map.json", { cache: "no-store" })
         ]);
         if (tplRes.status === "fulfilled" && tplRes.value.ok) {
           DB.templates = await tplRes.value.json();
         }
         if (gsRes.status === "fulfilled" && gsRes.value.ok) {
           DB.gameSystems = await gsRes.value.json();
+        }
+        if (gifMapRes.status === "fulfilled" && gifMapRes.value.ok) {
+          DB.exerciseGifMap = await gifMapRes.value.json();
         }
 
         await Promise.all(
@@ -1800,6 +1806,7 @@
           DB.masterIndex = bundle.master_index;
           DB.templates = bundle.templates || null;
           DB.gameSystems = bundle.game_systems_schema || null;
+          DB.exerciseGifMap = bundle.exercise_gif_map || {};
           Object.entries(bundle.workouts).forEach(([id, wJson]) => {
             DB.workoutsById.set(id, wJson);
           });
@@ -1899,6 +1906,10 @@
       }
 
       const phases = Array.isArray(workout.phases) ? workout.phases : [];
+      const mainPhaseRef = phases.find(p => p.phase_id === "main_workout");
+      const firstMainStation = mainPhaseRef && mainPhaseRef.pods && mainPhaseRef.pods[0] && mainPhaseRef.pods[0].stations && mainPhaseRef.pods[0].stations[0];
+      const cooldownPhaseRef = phases.find(p => p.phase_id === "cooldown");
+      const firstCooldownEx = cooldownPhaseRef && cooldownPhaseRef.exercises && cooldownPhaseRef.exercises[0];
 
       for (const phase of phases) {
         if (phase.phase_id === "warmup") {
@@ -1933,15 +1944,16 @@
 
               if (transSec > 0) {
                 const nextEx = exList[idx + 1];
+                const transTarget = nextEx || firstMainStation;
                 steps.push({
                   type: "REST",
                   phaseId: "warmup",
                   phaseLabel: "WARM-UP",
                   jumpId: "warmup",
                   duration: transSec,
-                  title: nextEx ? `Get Ready: ${nextEx.name}` : "Get Ready: Main Circuit",
-                  exerciseKey: nextEx ? registerExercise(nextEx, "Warm-Up") : "hydration_break",
-                  submeta: "Quick Transition",
+                  title: nextEx ? `Get Ready: ${nextEx.name}` : `Get Ready: ${firstMainStation ? firstMainStation.name : "Main Circuit"}`,
+                  exerciseKey: transTarget ? registerExercise(transTarget, nextEx ? "Warm-Up" : "Circuit") : "hydration_break",
+                  submeta: nextEx ? "Quick Transition" : "Head to Station 1",
                   cues: nextEx ? `Up next: ${nextEx.cues || nextEx.name}` : "Check your Station 1 equipment and get set.",
                   beginnerMod: "",
                   treadmillSwap: "",
@@ -2074,7 +2086,15 @@
                     badgeLeft
                   });
 
-                  if (restSec > 0) {
+                  // Drop the trailing restSec right before a Hydration Break so WORK flows straight into HYDRATION
+                  const isFinalSetBeforeHydration =
+                    setNum === setsForLap &&
+                    !stations[sIdx + 1] &&
+                    lap === lapsPerPod &&
+                    pIdx < pods.length - 1 &&
+                    hydrationSec > 0;
+
+                  if (restSec > 0 && !isFinalSetBeforeHydration) {
                     let nextTitle = st.name;
                     let nextKey = exKey;
                     let restCue = `Stay at Station ${st.station_number || sIdx + 1} for Set ${setNum + 1} of ${setsForLap}.`;
@@ -2102,13 +2122,9 @@
                         restCue = nextLapSched
                           ? `Lap ${lap} done! Next Lap (${nextLapSched.work_sec}s/${nextLapSched.rest_sec}s) starts at Station ${firstSt.station_number || 1}: ${firstSt.name}.`
                           : `Lap ${lap} complete! Rotate back to Station ${firstSt.station_number || 1}: ${firstSt.name}.`;
-                      } else if (pIdx < pods.length - 1) {
-                        nextTitle = `Hydration Break → Pod ${pods[pIdx + 1].pod_number}`;
-                        nextKey = "hydration_break";
-                        restCue = `Pod ${podNum} finished! Hydration break starts next.`;
                       } else {
-                        nextTitle = "Cooldown & Stretch";
-                        nextKey = "hydration_break";
+                        nextTitle = firstCooldownEx ? firstCooldownEx.name : "Cooldown & Stretch";
+                        nextKey = firstCooldownEx ? registerExercise(firstCooldownEx, "Cooldown") : "hydration_break";
                         restCue = isScoredLap
                           ? "Log your final Station 10 score! Cooldown starts next."
                           : "Main circuit complete! Catch your breath before cooldown.";
@@ -2233,165 +2249,38 @@
     }
 
     /* =========================================================================
-       4. CDN EXERCISE GIF MATCHING
+       4. VERIFIED OFFLINE EXERCISE GIF RESOLVER (Zero Runtime Fuzzy Guessing)
        ========================================================================= */
-    const CDN_BASE = "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0";
-    const CDN_INDEX_URL = `${CDN_BASE}/api/index.json`;
-    const CDN_EN_EXERCISES_URL = `${CDN_BASE}/api/en/exercises.json`;
-
-    const CURATED_KEYWORDS = {
-      jumping_jacks: ["jumping jack", "star jump"],
-      world_s_greatest_stretch: ["world greatest", "lunge stretch", "spiderman"],
-      mountain_climbers: ["mountain climber", "cross body mountain climber"],
-      dumbbell_goblet_squat: ["dumbbell goblet squat", "goblet squat", "dumbbell squat"],
-      dumbbell_romanian_deadlift: ["dumbbell romanian deadlift", "romanian deadlift", "dumbbell deadlift"],
-      dumbbell_flat_bench_press: ["dumbbell bench press", "dumbbell chest press"],
-      dumbbell_bent_over_row: ["dumbbell bent over row", "bent over dumbbell row", "dumbbell row"],
-      seated_dumbbell_shoulder_press: ["seated dumbbell shoulder press", "dumbbell shoulder press"],
-      dumbbell_thrusters: ["dumbbell thruster", "thruster"],
-      burpees: ["burpee"],
-      kettlebell_swings: ["kettlebell swing"],
-      pull_ups: ["pull up", "chin up"],
-      lat_pulldown: ["lat pulldown", "cable pulldown"],
-      push_ups: ["push up"],
-      forearm_plank: ["plank"],
-      russian_twists: ["russian twist"],
-      bicycle_crunches: ["bicycle crunch"]
-    };
-
-    const gifMatchCache = new Map();
     const preloadedUrls = new Set();
-    let cdnExercises = [];
-    let cdnLoaded = false;
 
-    function resolveGifUrl(item) {
-      if (!item) return null;
-      if (item.gifUrl) return item.gifUrl;
-      if (item.file) return `${CDN_BASE}/${item.file.replace(/^\/+/, "")}`;
-      if (item.id) return `${CDN_BASE}/${item.id.replace(/^\/+/, "")}.gif`;
-      return null;
+    function getVerifiedGifEntry(exKey) {
+      if (!exKey || exKey === "hydration_break") return null;
+      const entry = DB.exerciseGifMap && DB.exerciseGifMap[exKey];
+      if (!entry || (!entry.localFile && !entry.cdnUrl)) return null;
+      return entry;
     }
 
-    function scoreExerciseMatch(item, queryPhrase, fallbackTokens) {
-      const name = String(item.name || "").toLowerCase();
-      const slug = String(item.slug || item.id || "").toLowerCase().replace(/[-_/]+/g, " ");
-      const equip = String(item.equipment || "").toLowerCase();
-      const combined = `${name} ${slug} ${equip}`;
-
-      let score = 0;
-      if (queryPhrase) {
-        if (name === queryPhrase || slug === queryPhrase) score += 120;
-        else if (name.includes(queryPhrase)) score += 75;
-        else if (slug.includes(queryPhrase)) score += 65;
-        else {
-          const qTokens = queryPhrase.split(/\s+/).filter(t => t.length > 2);
-          let hits = 0;
-          for (const t of qTokens) {
-            if (combined.includes(t)) hits++;
-          }
-          if (qTokens.length > 0 && hits === qTokens.length) score += 50;
-          else score += hits * 14;
-        }
-      }
-
-      if (fallbackTokens && fallbackTokens.length) {
-        for (const tok of fallbackTokens) {
-          if (combined.includes(tok)) score += 8;
-        }
-      }
-      return score;
-    }
-
-    function findCdnGifForExercise(exKey, exName) {
-      if (!cdnLoaded || !cdnExercises.length || exKey === "hydration_break") return null;
-      if (gifMatchCache.has(exKey)) return gifMatchCache.get(exKey);
-
-      const phrases = CURATED_KEYWORDS[exKey] || [];
-      const fallbackTokens = String(exName || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]+/g, " ")
-        .split(/\s+/)
-        .filter(w => w.length > 2 && !["with", "and", "the", "for", "per", "side", "floor", "25s", "edition", "swap", "max", "light", "heavy", "moderate"].includes(w));
-
-      let bestItem = null;
-      let bestScore = 0;
-
-      for (let p = 0; p < phrases.length; p++) {
-        const phrase = phrases[p];
-        const priorityBonus = (phrases.length - p) * 10;
-        for (const item of cdnExercises) {
-          const s = scoreExerciseMatch(item, phrase, fallbackTokens);
-          if (s >= 40 && s + priorityBonus > bestScore) {
-            bestScore = s + priorityBonus;
-            bestItem = item;
-          }
-        }
-        if (bestScore >= 85) break;
-      }
-
-      if (!bestItem && fallbackTokens.length) {
-        for (const item of cdnExercises) {
-          const s = scoreExerciseMatch(item, fallbackTokens.join(" "), fallbackTokens);
-          if (s > bestScore && s >= 30) {
-            bestScore = s;
-            bestItem = item;
-          }
-        }
-      }
-
-      const url = bestItem ? resolveGifUrl(bestItem) : null;
-      gifMatchCache.set(exKey, url);
-      return url;
-    }
-
-    async function loadCdnExerciseIndex() {
+    function updateOfflineGifPackStatus() {
       const statusEl = document.getElementById("cdnStatusText");
-      try {
-        statusEl.textContent = "Fetching index…";
-        const idxRes = await fetch(CDN_INDEX_URL, { mode: "cors" });
-        if (!idxRes.ok) throw new Error(`HTTP ${idxRes.status}`);
-        const idxData = await idxRes.json();
-
-        let list = null;
-        if (Array.isArray(idxData)) {
-          list = idxData;
-        } else if (Array.isArray(idxData.exercises)) {
-          list = idxData.exercises;
-        } else {
-          const exRes = await fetch(CDN_EN_EXERCISES_URL, { mode: "cors" });
-          if (!exRes.ok) throw new Error(`HTTP ${exRes.status}`);
-          const exData = await exRes.json();
-          list = Array.isArray(exData) ? exData : (Array.isArray(exData.exercises) ? exData.exercises : []);
-        }
-
-        cdnExercises = list || [];
-        cdnLoaded = cdnExercises.length > 0;
-        gifMatchCache.clear();
-        statusEl.textContent = cdnLoaded ? `Ready (${cdnExercises.length} GIFs)` : "Offline / SVG fallback";
-
-        renderCurrentMedia();
-        preloadUpcomingGifs(state.stepIndex);
-        updateClipManagerStatus();
-      } catch (err) {
-        cdnLoaded = false;
-        statusEl.textContent = "Offline (SVG fallback)";
-        renderCurrentMedia();
-        updateClipManagerStatus();
-      }
+      if (!statusEl) return;
+      const entries = Object.values(DB.exerciseGifMap || {});
+      const gifCount = new Set(entries.map(e => e && e.localFile).filter(Boolean)).size;
+      statusEl.textContent = gifCount > 0 ? `Offline Pack (${gifCount} GIFs)` : "SVG Fallback";
     }
 
     function preloadUpcomingGifs(fromIndex) {
-      if (!cdnLoaded || !state.timeline.steps.length) return;
+      if (!state.timeline.steps.length) return;
       const seenKeys = new Set();
       let preloadedCount = 0;
 
-      for (let i = fromIndex; i < state.timeline.steps.length && preloadedCount < 3; i++) {
+      for (let i = fromIndex; i < state.timeline.steps.length && preloadedCount < 4; i++) {
         const key = state.timeline.steps[i].exerciseKey;
         if (!key || key === "hydration_break" || seenKeys.has(key)) continue;
         seenKeys.add(key);
         if (customClipsMap.has(key)) continue;
 
-        const url = findCdnGifForExercise(key, state.timeline.steps[i].title);
+        const entry = getVerifiedGifEntry(key);
+        const url = entry && (entry.localFile || entry.cdnUrl);
         if (url && !preloadedUrls.has(url)) {
           preloadedUrls.add(url);
           const img = new Image();
@@ -3110,7 +2999,9 @@
       const step = getCurrentStep();
       if (!step) return;
 
-      const mediaKey = `${step.exerciseKey}|${cdnLoaded}|${customClipsMap.has(step.exerciseKey)}`;
+      const gifEntry = getVerifiedGifEntry(step.exerciseKey);
+      const gifKeyToken = gifEntry ? (gifEntry.localFile || gifEntry.cdnUrl) : "svg";
+      const mediaKey = `${step.exerciseKey}|${gifKeyToken}|${customClipsMap.has(step.exerciseKey)}`;
       if (!force && mediaKey === state.lastRenderedMediaKey) return;
       state.lastRenderedMediaKey = mediaKey;
 
@@ -3140,18 +3031,25 @@
         return;
       }
 
-      const cdnUrl = findCdnGifForExercise(step.exerciseKey, step.title);
-      if (cdnUrl) {
+      if (gifEntry) {
         container.className = "";
         container.style.width = "100%";
         container.style.height = "100%";
-        sourceChip.textContent = "LIVE GIF";
+        const primarySrc = gifEntry.localFile || gifEntry.cdnUrl;
+        sourceChip.textContent = gifEntry.localFile ? "LOCAL GIF" : "CDN GIF";
 
         const img = document.createElement("img");
-        img.src = cdnUrl;
+        img.src = primarySrc;
         img.alt = step.title;
         img.decoding = "async";
+        let triedCdnFallback = false;
         img.onerror = () => {
+          if (!triedCdnFallback && gifEntry.cdnUrl && img.src !== gifEntry.cdnUrl) {
+            triedCdnFallback = true;
+            img.src = gifEntry.cdnUrl;
+            sourceChip.textContent = "CDN GIF";
+            return;
+          }
           container.className = "svg-fallback";
           container.innerHTML = getExerciseSvg(step.exerciseKey, step.title);
           sourceChip.textContent = "SVG DEMO";
@@ -3716,9 +3614,8 @@
         statusText.textContent = `Custom offline (${custom.fileName})`;
         removeBtn.disabled = false;
       } else {
-        const selectedOpt = select.options[select.selectedIndex];
-        const cdnUrl = findCdnGifForExercise(key, selectedOpt ? selectedOpt.textContent : "");
-        statusText.textContent = cdnUrl ? "Source: CDN Exercise GIF" : "Source: Animated SVG";
+        const entry = getVerifiedGifEntry(key);
+        statusText.textContent = entry ? `Source: Offline GIF (${entry.cdnName || "Verified"})` : "Source: Animated SVG";
         removeBtn.disabled = true;
       }
     }
@@ -4077,9 +3974,9 @@
         loadWorkoutObject(initialWorkout, initialWorkout.name, true);
       }
 
+      updateOfflineGifPackStatus();
       updateWakeLockUI();
       loadAllCustomClips();
-      loadCdnExerciseIndex();
     }
 
     init();
